@@ -56,10 +56,7 @@ const APP_ID_TTL = 11 * 60 * 60 * 1000;
 
 /**
  * 디바이스 인증(`client_token`, `app_id`)과 로그인을 담당합니다.
- *
- * 흐름: Google checkin → Firebase Installation → GCM register3(`client_token`)
- * → `app_check` 날짜 토큰 → `mobile_app_verification`(`app_id`). 앱에서는 마지막 두 단계가
- * 네이티브 라이브러리(`libnative-lib.so`) 안에 있습니다.
+ * 흐름: Google checkin → Firebase Installation → GCM register3(`client_token`) → `app_check` 날짜 토큰 → `mobile_app_verification`(`app_id`).
  */
 export class Auth {
     /**
@@ -131,13 +128,7 @@ export class Auth {
         this.appIdIssuedAt = credentials.appIdIssuedAt;
     }
 
-    /**
-     * 아이디/비밀번호로 로그인합니다.
-     *
-     * @throws OtpRequiredError OTP가 필요할 때
-     * @throws CaptchaRequiredError 캡챠가 필요할 때
-     * @throws ApiError 그 밖의 로그인 실패
-     */
+    /** 아이디/비밀번호로 로그인합니다. OTP·캡챠가 필요하면 `OtpRequiredError`·`CaptchaRequiredError`를 던집니다. */
     async login(id: string, password: string, options: LoginOptions = {}): Promise<LoginSession> {
         const result = await this.http.post<LoginResult>(`${HOST.sign}/api/login`, {
             user_id: id,

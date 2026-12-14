@@ -121,7 +121,10 @@ export class ManagementApi extends Api {
         });
     }
 
-    /** 이용자를 차단합니다. 앱이 아닌 모바일 웹 엔드포인트(`minor_avoidadd`)입니다. */
+    /**
+     * 이용자를 차단합니다. (`minor_avoidadd`)
+     * @deprecated 앱 5.3.40이 이 요청을 제거했습니다. 앱처럼 웹페이지(`blockUserUrl()`)로 차단하세요.
+     */
     async blockUser(options: BlockUserOptions): Promise<ApiResult> {
         const category = options.category ?? "custom";
         return this.post("ApiResult", `${HOST.app}/api/minor_avoidadd`, {
@@ -136,7 +139,10 @@ export class ManagementApi extends Api {
         });
     }
 
-    /** 비회원 IP/통신사/이미지 차단을 설정합니다. 모바일 웹 엔드포인트(`management/minor/nomember`)입니다. */
+    /**
+     * 비회원 IP/통신사/이미지 차단을 설정합니다. (`management/minor/nomember`)
+     * @deprecated 앱 5.3.40이 이 요청을 제거했습니다. `settingsUrl()`의 웹페이지에서 설정하세요.
+     */
     async blockNoMember(options: BlockNoMemberOptions): Promise<ApiResult> {
         this.requireLogin();
         return this.post("ApiResult", `${HOST.mobile}/management/minor/nomember/${options.gallery}`, {

@@ -18,7 +18,7 @@ export type AlarmType = "I" | "U";
 
 /** 알림 설정입니다. 각 값은 `1`(켜기)/`0`(끄기)입니다. 생략한 항목은 바꾸지 않습니다. */
 export type AlarmSettingUpdate = Partial<Record<
-    "use_yn" | "keyword" | "attention" | "recomm" | "activity" | "notify" | "user" | "recomm_article" | "pum" | "img_comment",
+    "use_yn" | "keyword" | "attention" | "recomm" | "activity" | "notify" | "user" | "recomm_article" | "pum" | "guestbook" | "img_comment",
     0 | 1
 >>;
 
@@ -160,9 +160,7 @@ export class NotificationApi extends Api {
         return this.alarmPost("ApiResult", "del_notify", {id: gallery, ko_name: galleryName});
     }
 
-    /**
-     * 댓글 알림을 켭니다. 앱은 `comment_del.php`에 `mode=comment_noti`로 보냅니다. 끄는 API는 없습니다.
-     */
+    /** 댓글 알림을 켭니다. 앱은 `comment_del.php`에 `mode=comment_noti`로 보냅니다. 끄는 API는 없습니다. */
     async subscribeComment(gallery: string, no: number, commentNo: number): Promise<ApiResult> {
         return this.post("ApiResult", `${HOST.app}/api/comment_del.php`, {
             user_id: this.userId,

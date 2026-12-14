@@ -15,7 +15,6 @@
 | `articles.delete()` | `POST app.dcinside.com/api/gall_del.php` |
 | `articles.upvote()` | `POST app.dcinside.com/api/_recommend_up.php` |
 | `articles.downvote()` | `POST app.dcinside.com/api/_recommend_down.php` |
-| `articles.hitRecommend()` | `POST app.dcinside.com/api/hit_recommend` |
 | `articles.bestRecommend()` | `POST app.dcinside.com/bestcontent/recommend` |
 | `articles.related()` | `POST app.dcinside.com/api/relation_list.php` |
 | `articles.linkPreview()` | `POST app.dcinside.com/api/oglink` |
@@ -25,6 +24,9 @@
 | `articles.createPoll()` | `POST upload.dcinside.com/_app_vote_upload.php` |
 | `articles.modifyPoll()` | `POST app.dcinside.com/api/votemodify` |
 | `articles.finishPoll()` | `POST m.dcinside.com/poll/finish` |
+| `articles.createAiPoll()` | `POST app.dcinside.com/api/aivote/create` |
+| `articles.aiPollDraft()` | `POST app.dcinside.com/api/aivote/draft` |
+| `articles.saveAiPollDraft()` | `POST app.dcinside.com/api/aivote/draft_save` |
 
 ## `dc.comments`
 
@@ -36,6 +38,8 @@
 | `comments.search()` | `GET app.dcinside.com/api/search_comment` |
 | `comments.write()` | `POST app.dcinside.com/api/comment_ok.php` |
 | `comments.reply()` | `(위 메서드 사용)` |
+| `comments.modify()` | `POST app.dcinside.com/api/comment_ok.php (mode=com_modify)` |
+| `comments.modifyInfo()` | `POST app.dcinside.com/api/comment_modify` |
 | `comments.writeVoice()` | `POST upload.dcinside.com/_app_upload.php` |
 | `comments.delete()` | `POST app.dcinside.com/api/comment_del.php` |
 
@@ -151,8 +155,6 @@
 | `management.managerInfo()` | `POST app.dcinside.com/api/manager_info` |
 | `management.entrust()` | `POST app.dcinside.com/api/manager_entrust` |
 | `management.respondAppointment()` | `POST app.dcinside.com/minor/minor-appointagreemanager` |
-| `management.blockUser()` | `POST app.dcinside.com/api/minor_avoidadd` |
-| `management.blockNoMember()` | `POST m.dcinside.com/management/minor/nomember/{…}` |
 | `management.settingsUrl()` | `URL m.dcinside.com/management/{minor,mini,person}/main/{id}` (메인: `gall.dcinside.com/management/mobile`) |
 | `management.blockUserUrl()` | `URL m.dcinside.com/api/minor_avoid` |
 
@@ -176,6 +178,10 @@
 | `dccons.updateFolderList()` | `POST app.dcinside.com/api/dccon/folder/update-list` |
 | `dccons.addToFolder()` | `POST app.dcinside.com/api/dccon/folder-item/add` |
 | `dccons.removeFromFolder()` | `POST app.dcinside.com/api/dccon/folder-item/del` |
+| `dccons.search()` | `POST app.dcinside.com/api/dccon/search` |
+| `dccons.aliasIcons()` | `POST app.dcinside.com/api/dccon/alias-icon` |
+| `dccons.tab()` | `POST app.dcinside.com/api/dccon/tab` |
+| `dccons.tabItems()` | `POST app.dcinside.com/api/dccon/tab-item` |
 
 ## `dc.uploads`
 
@@ -200,19 +206,6 @@
 | `autoImages.add()` | `POST app.dcinside.com/api/autozzal/insert` |
 | `autoImages.remove()` | `POST app.dcinside.com/api/autozzal/delete` |
 | `autoImages.removeMine()` | `POST app.dcinside.com/api/autozzal/my_delete` |
-
-## `dc.ai`
-
-| 메서드 | 엔드포인트 |
-| --- | --- |
-| `ai.status()` | `POST app.dcinside.com/recom_prompt_new` |
-| `ai.generate()` | `POST app.dcinside.com/insert_aiImg` |
-| `ai.prompts()` | `POST app.dcinside.com/prompt_list` |
-| `ai.savePrompt()` | `POST app.dcinside.com/save_prompt` |
-| `ai.deletePrompt()` | `POST app.dcinside.com/del_prompt_list` |
-| `ai.characterPrompt()` | `POST app.dcinside.com/character_prompt` |
-| `ai.resample()` | `POST upload.dcinside.com/_app_aiImg_resample_upload.php` |
-| `ai.fillPrompts()` | `POST upload.dcinside.com/_app_aiImg_fill_prompts.php` |
 
 ## `dc.app`
 

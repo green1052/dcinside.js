@@ -23,9 +23,8 @@ export {
 } from "./errors";
 export {decodeHtml, escapeHtml, textToHtml} from "./util";
 
-export {AiImageApi, type AiImageOptions} from "./api/ai";
 export {AppApi} from "./api/app";
-export {ArticleApi, type ArticleBlock, type ArticleListOptions, type ArticleReadOptions, type ArticleSearchType, type ArticleWriteOptions, type PollCreateOptions} from "./api/articles";
+export {ArticleApi, type AiPollCreateOptions, type ArticleBlock, type ArticleListOptions, type ArticleReadOptions, type ArticleSearchType, type ArticleWriteOptions, type PollCreateOptions} from "./api/articles";
 export {AutoImageApi} from "./api/auto-images";
 export {CommentApi, type CommentContent, type CommentListOptions, type CommentWriteOptions, type ParentComment} from "./api/comments";
 export {DCConApi, type DCConRef} from "./api/dccons";

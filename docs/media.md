@@ -34,30 +34,3 @@ await dc.autoImages.galleries();  // 자동짤을 쓰는 갤러리
 await dc.autoImages.myImages();   // 내가 올린 전체
 await dc.autoImages.removeMine([imageUrl]);
 ```
-
-## AI 이미지 `dc.ai`
-
-글쓰기 메뉴의 AI 이미지 생성입니다. 로그인이 필요합니다.
-
-```ts
-const status = await dc.ai.status(); // models, samples, generate_cnt(남은 횟수) 등
-
-const result = await dc.ai.generate({
-    gallery: "programming",
-    prompt: "a cat",
-    negativePrompt: "",
-    model: Object.keys(status.models ?? {})[0]!,
-    sampling: status.samples?.ani?.[0]!,
-    upscale: false
-});
-
-await dc.ai.prompts();
-await dc.ai.savePrompt({title: "고양이", prompt: "a cat"});
-await dc.ai.savePrompt({idx: 3, prompt: "a dog"});
-await dc.ai.deletePrompt(3);
-await dc.ai.characterPrompt("캐릭터");
-await dc.ai.fillPrompts(new File([bytes], "ref.png")); // 이미지에서 프롬프트 추출
-await dc.ai.resample("programming", new File([bytes], "ref.png"));
-```
-
-`models`/`samples`의 정확한 값 형식은 서버 응답을 보고 고르세요. 타입은 `AiImageStatus`입니다.

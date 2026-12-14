@@ -1,4 +1,3 @@
-import {AiImageApi} from "./api/ai";
 import {AppApi} from "./api/app";
 import {ArticleApi} from "./api/articles";
 import {AutoImageApi} from "./api/auto-images";
@@ -43,7 +42,6 @@ export class DCInside {
     readonly dccons: DCConApi;
     readonly uploads: UploadApi;
     readonly autoImages: AutoImageApi;
-    readonly ai: AiImageApi;
     readonly app: AppApi;
 
     session: Session | null;
@@ -74,7 +72,6 @@ export class DCInside {
         this.dccons = new DCConApi(ctx);
         this.uploads = new UploadApi(ctx);
         this.autoImages = new AutoImageApi(ctx);
-        this.ai = new AiImageApi(ctx);
         this.app = new AppApi(ctx);
     }
 

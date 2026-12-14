@@ -2,6 +2,7 @@ import type {CaptchaAnswer} from "../auth";
 import {HOST} from "../constants";
 import type {Fields} from "../http";
 import type {
+    AiPoll,
     ApiResult,
     ArticleDeleteResult,
     ArticleImage,
@@ -73,8 +74,10 @@ export interface ArticleWriteOptions {
     fix?: boolean;
     /** 갤러리 닉네임으로 씁니다. */
     useGalleryNickname?: boolean;
-    /** `polls.create()`로 만든 투표 키입니다. */
+    /** `createPoll()`로 만든 투표 키입니다. */
     vote?: string;
+    /** `createAiPoll()`로 만든 AI 투표 키입니다. */
+    aiVote?: string;
     /** `uploads.movie()` 결과로 만든 동영상 데이터입니다. */
     movies?: string[];
     /** 수정 시 지울 첨부 이미지 번호입니다. */
@@ -99,6 +102,22 @@ export interface PollCreateOptions {
     endDate?: string;
     /** 참여 권한 코드입니다. */
     permission?: string;
+}
+
+export interface AiPollCreateOptions {
+    gallery: string;
+    subject: string;
+    memo: string;
+    /** 수정 중인 글 번호입니다. */
+    articleNo?: number;
+    /** 퍼온 글(`pum`) 원본 정보입니다. */
+    source?: { gallery: string; no: number };
+    /** 복수 선택 허용 여부입니다. */
+    multiple?: boolean;
+    /** 참여 권한 코드입니다. */
+    permission?: string;
+    /** 마감 시각 문자열입니다. */
+    endsAt?: string;
 }
 
 /**
@@ -174,6 +193,7 @@ export class ArticleApi extends Api {
             secret_use: options.secret ? "1" : "0",
             secret_password: typeof options.secret === "string" ? options.secret : undefined,
             vote: options.vote,
+            aivote: options.aiVote,
             auto_del_time: options.autoDeleteTime,
             ...indexed("movie_data", options.movies),
             is_quick: "0",
@@ -229,7 +249,10 @@ export class ArticleApi extends Api {
         return this.vote("_recommend_down.php", gallery, no, captcha);
     }
 
-    /** 실베 추천(힛추)을 보냅니다. (`hit_recommend`) */
+    /**
+     * 실베 추천(힛추)을 보냅니다. (`hit_recommend`)
+     * @deprecated 앱 5.3.40이 이 엔드포인트를 제거했습니다.
+     */
     async hitRecommend(gallery: string, no: number): Promise<ApiResult> {
         return this.post("ApiResult", `${HOST.app}/api/hit_recommend`, {id: gallery, no, confirm_id: this.userId});
     }
@@ -301,6 +324,45 @@ export class ArticleApi extends Api {
     /** 투표를 종료합니다. (`m.dcinside.com/poll/finish`) */
     async finishPoll(conKey: string, poll: string, password?: string): Promise<PollFinishResult> {
         return this.post("PollFinishResult", `${HOST.mobile}/poll/finish`, {con_key: conKey, poll, pw: password}, {appId: false});
+    }
+
+    /** AI 투표 초안을 생성합니다. 응답의 `key`를 `write({aiVote})`에 넘기세요. (`aivote/create`) */
+    async createAiPoll(options: AiPollCreateOptions): Promise<AiPoll> {
+        return this.post("AiPoll", `${HOST.app}/api/aivote/create`, {
+            user_id: this.userId,
+            id: options.gallery,
+            subject: options.subject,
+            memo: options.memo,
+            no: options.articleNo,
+            src_gall_id: options.source?.gallery,
+            src_no: options.source?.no,
+            multi: options.multiple ?? false,
+            permission: options.permission,
+            ends_at: options.endsAt
+        });
+    }
+
+    /** AI 투표 초안을 불러옵니다. (`aivote/draft`) */
+    async aiPollDraft(gallery: string, key: string): Promise<AiPoll> {
+        return this.post("AiPoll", `${HOST.app}/api/aivote/draft`, {user_id: this.userId, id: gallery, key});
+    }
+
+    /** AI 투표 초안을 수정해 저장합니다. (`aivote/draft_save`) */
+    async saveAiPollDraft(
+        gallery: string,
+        key: string,
+        draft: { title?: string; options?: string[]; multiple?: boolean; permission?: string; endsAt?: string }
+    ): Promise<ApiResult> {
+        return this.post("ApiResult", `${HOST.app}/api/aivote/draft_save`, {
+            user_id: this.userId,
+            id: gallery,
+            key,
+            title: draft.title,
+            ...indexed("options", draft.options),
+            multi: draft.multiple,
+            permission: draft.permission,
+            ends_at: draft.endsAt
+        });
     }
 
     private vote(path: string, gallery: string, no: number, captcha?: CaptchaAnswer): Promise<ArticleVoteResult> {

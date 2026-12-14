@@ -31,7 +31,7 @@ export abstract class Api {
         return this.http.get(url, query, {...options, as, list: true});
     }
 
-    /** multipart POST를 보내고 응답을 `as` 모델로 정규화합니다. */
+    /** POST를 보내고 응답을 `as` 모델로 정규화합니다. */
     protected post<K extends ResponseName>(as: K, url: string, fields: Fields = {}, options: Options = {}): Promise<ResponseMap[K]> {
         return this.http.post(url, fields, {...options, as});
     }

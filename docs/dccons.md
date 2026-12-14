@@ -9,6 +9,11 @@ const owned = await dc.dccons.list();      // 탭과 보유 디시콘
 const recent = await dc.dccons.recent();   // 최근 사용
 const detail = await dc.dccons.detail(packageIdx);
 await dc.dccons.bigDccon();                // 큰 디시콘 사용 가능 여부
+
+await dc.dccons.search("고양이");          // 내 디시콘 검색
+await dc.dccons.aliasIcons(detailIdx);     // 별칭 아이콘으로 쓸 수 있는 내 디시콘
+await dc.dccons.tab(packageIdx);           // 탭(과 탭의 디시콘)
+await dc.dccons.tabItems(packageIdx);      // 탭의 디시콘
 ```
 
 ## 본문/댓글에 넣기

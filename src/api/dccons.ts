@@ -10,6 +10,7 @@ import type {
     DCConItem,
     DCConListResponse,
     DCConPackageDetail,
+    DCConSearchResult,
     DCConSettingList,
     ResponseMap
 } from "../types/responses";
@@ -102,6 +103,26 @@ export class DCConApi extends Api {
 
     async removeFromFolder(dccon: DCConRef, folderName: string): Promise<DCConFolderResult> {
         return this.rest("DCConFolderResult", "folder-item/del", {...this.item(dccon), folder_name: folderName});
+    }
+
+    /** 보유 디시콘을 검색합니다. (`dccon/search`) */
+    async search(keyword: string): Promise<DCConSearchResult> {
+        return this.rest("DCConSearchResult", "search", {keyword});
+    }
+
+    /** 디시콘의 별칭 아이콘으로 쓸 수 있는 내 디시콘 목록입니다. (`dccon/alias-icon`) */
+    async aliasIcons(detailIdx: number): Promise<DCConSearchResult> {
+        return this.rest("DCConSearchResult", "alias-icon", {detail_idx: detailIdx});
+    }
+
+    /** 탭별 보유 디시콘입니다. (`dccon/tab`) */
+    async tab(packageIdx?: number): Promise<DCConListResponse> {
+        return this.rest("DCConListResponse", "tab", {package_idx: packageIdx});
+    }
+
+    /** 탭 안의 디시콘 목록입니다. (`dccon/tab-item`) */
+    async tabItems(packageIdx: number): Promise<DCConListResponse> {
+        return this.rest("DCConListResponse", "tab-item", {package_idx: packageIdx});
     }
 
     private item(dccon: DCConRef): Fields {

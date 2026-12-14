@@ -24,24 +24,7 @@ await dc.management.clearImageBlock("mi$abc", {rel1, rel2});
 
 ## 이용자 차단
 
-```ts
-await dc.management.blockUser({
-    gallery: "mi$abc",
-    no: 123,
-    commentNo: 456,      // 댓글 작성자 차단
-    hours: 24,
-    category: "custom",  // obscene | advertisement | cussWords | spamming | piracy | defamation | custom
-    reason: "사유"
-});
-
-await dc.management.blockNoMember({
-    gallery: "mi$abc",
-    proxyUntil: new Date(Date.now() + 86_400_000),
-    image: {until: new Date(Date.now() + 86_400_000), status: "A"}
-});
-```
-
-이 두 가지는 앱이 아니라 모바일 웹 엔드포인트입니다. 앱은 같은 기능을 웹페이지로 엽니다.
+차단은 앱처럼 웹페이지 주소로 합니다.
 
 ```ts
 await dc.management.blockUserUrl("mi$abc", 123, 456);

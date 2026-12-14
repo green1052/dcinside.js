@@ -51,7 +51,7 @@ const APP_ID_HOSTS = new Set([HOST.app, HOST.upload, HOST.mobile].map((url) => n
 const UPLOAD_HOST = new URL(HOST.upload).host;
 
 /**
- * 공식 앱의 `ApiBase`와 같은 규칙으로 요청을 보냅니다.
+ * 공식 앱과 같은 규칙으로 요청을 보냅니다.
  *
  * - POST는 파일이 없으면 urlencoded, 파일이 있거나 upload 호스트면 multipart/form-data입니다.
  * - 앱이 감싸는 GET은 `redirect.php?hash=`로 보냅니다.
@@ -132,10 +132,7 @@ export class Http {
         return options.list ? (result as unknown[]).map((item) => normalize(item, options.as!)) : normalize(result, options.as);
     }
 
-    /**
-     * 앱 5.3.20부터 파일 없는 POST는 `application/x-www-form-urlencoded`(okhttp `FormBody`)로 보냅니다.
-     * 파일(Blob)이 있거나 upload 호스트(글쓰기/첨부)는 multipart입니다.
-     */
+    /** 파일이 없는 POST는 앱처럼 urlencoded, 파일이 있거나 upload 호스트(글쓰기/첨부)는 multipart입니다. */
     private buildBody(target: URL, fields: Fields, options: RequestOptions): FormData | URLSearchParams {
         const hasFile = Object.values(fields).some((value) => value instanceof Blob);
         if (hasFile || target.host === UPLOAD_HOST) return toFormData(fields);

@@ -10,9 +10,7 @@ export interface MovieInfo {
     tags?: string;
 }
 
-/**
- * 이미지/동영상/보이스 업로드입니다.
- */
+/** 이미지/동영상/보이스 업로드입니다. */
 export class UploadApi extends Api {
     /** 이미지를 미리 올립니다(자동짤 등에서 씀). (`upload_img_auto.php`) */
     async images(files: Blob[]): Promise<AutoImageUploadResult> {

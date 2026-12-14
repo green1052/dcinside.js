@@ -2,7 +2,14 @@ import type {CaptchaAnswer} from "../auth";
 import {HOST} from "../constants";
 import {DCInsideError} from "../errors";
 import type {Fields} from "../http";
-import type {ApiResult, CommentListResponse, CommentListResponseComment, CommentSearchResponse, PostInfo} from "../types/responses";
+import type {
+    ApiResult,
+    CommentListResponse,
+    CommentListResponseComment,
+    CommentModifyResult,
+    CommentSearchResponse,
+    PostInfo
+} from "../types/responses";
 import {javaUrlEncode} from "../util";
 import {Api} from "./context";
 
@@ -26,6 +33,8 @@ export interface CommentWriteOptions {
     /** 있으면 답글, `mention: true`면 멘션 댓글입니다. */
     parent?: ParentComment;
     mention?: boolean;
+    /** 수정할 댓글 번호입니다. 있으면 수정 모드(`com_modify`)로 보냅니다. */
+    commentNo?: number;
     /** `articles.read()`의 `view_info`입니다. 베스트 댓글 관련 필드를 앱처럼 채웁니다. */
     article?: Pick<PostInfo, "best_chk" | "best_comid" | "best_comno">;
     captcha?: CaptchaAnswer;
@@ -122,6 +131,21 @@ export class CommentApi extends Api {
         return this.write(gallery, no, content, {...options, parent});
     }
 
+    /** 댓글을 수정합니다. `write(…, {commentNo})`와 같습니다. (`comment_ok.php`) */
+    async modify(gallery: string, no: number, commentNo: number, content: CommentContent, options: Omit<CommentWriteOptions, "commentNo"> = {}): Promise<ApiResult> {
+        return this.write(gallery, no, content, {...options, commentNo});
+    }
+
+    /** 댓글 수정 화면에 필요한 기존 내용과 남은 수정 횟수를 가져옵니다. (`comment_modify`) */
+    async modifyInfo(gallery: string, no: number, commentNo: number): Promise<CommentModifyResult> {
+        return this.post("CommentModifyResult", `${HOST.app}/api/comment_modify`, {
+            user_id: this.requireLogin().userId,
+            id: gallery,
+            no,
+            comment_no: commentNo
+        });
+    }
+
     /** 보이스 댓글(음성 파일 + 텍스트)을 답니다. (`upload.dcinside.com/_app_upload.php`) */
     async writeVoice(gallery: string, no: number, file: File, options: CommentWriteOptions & { text?: string; downloadable?: boolean } = {}): Promise<ApiResult> {
         const session = this.requireSession();
@@ -162,9 +186,9 @@ export class CommentApi extends Api {
         });
     }
 
-    /** 댓글/답글 공통 대상 필드입니다. 답글은 부모 댓글의 작성자 ID를 `reple_id`로 보냅니다. */
+    /** 댓글/답글/수정 공통 대상 필드입니다. 답글은 부모 댓글의 작성자 ID를 `reple_id`로 보냅니다. */
     private target(gallery: string, no: number, options: CommentWriteOptions): Fields {
-        const mode = options.parent ? options.mention ? "com_mention" : "com_reple" : "com_write";
+        const mode = options.commentNo ? "com_modify" : options.parent ? options.mention ? "com_mention" : "com_reple" : "com_write";
         return {
             id: gallery,
             no,
@@ -173,8 +197,8 @@ export class CommentApi extends Api {
             best_comid: options.article?.best_comid,
             best_comno: options.article?.best_comno ?? 0,
             mode,
-            reple_id: options.parent ? options.parent.user_id ?? "" : undefined,
-            comment_no: options.parent?.comment_no
+            reple_id: options.commentNo ? undefined : options.parent ? options.parent.user_id ?? "" : undefined,
+            comment_no: options.commentNo ?? options.parent?.comment_no
         };
     }
 }

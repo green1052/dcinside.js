@@ -69,7 +69,6 @@ await dc.articles.write({gallery: "programming", articleNo: 123, subject: "새 �
 await dc.articles.delete("programming", 123);           // mode=board_del2
 await dc.articles.upvote("programming", 123);           // 추천
 await dc.articles.downvote("programming", 123);         // 비추천
-await dc.articles.hitRecommend("programming", 123);     // 힛추
 await dc.articles.bestRecommend("programming", 123);    // 베스트 콘텐츠 추천
 ```
 
@@ -78,18 +77,27 @@ await dc.articles.bestRecommend("programming", 123);    // 베스트 콘텐츠 �
 ## 투표
 
 ```ts
-const poll = await dc.articles.createPoll({
+await dc.articles.createPoll({
     gallery: "programming",
     title: "점심 메뉴",
     items: ["짜장", "짬뽕"],
     multiple: 2,
     endDate: "2026-12-31 23:59"
 });
-// 응답(poll)에 담긴 투표 키를 write의 vote로 넘깁니다.
+// 응답에 담긴 투표 키를 write({vote})로 넘깁니다.
 await dc.articles.write({gallery: "programming", subject: "투표", content: ["골라줘"], vote: voteKey});
 
 await dc.articles.modifyPoll("programming", 123, voteConfirm, "2027-01-01 00:00");
 await dc.articles.finishPoll(conKey, pollId, password);
+```
+
+AI 투표(AI가 선택지를 만드는 투표)는 초안을 만든 뒤 키를 글에 넣습니다.
+
+```ts
+const draft = await dc.articles.createAiPoll({gallery: "programming", subject: "점심 메뉴", memo: "고르기 쉽게"});
+await dc.articles.saveAiPollDraft("programming", draft.key!, {title: "점심", options: ["짜장", "짬뽕"]});
+await dc.articles.aiPollDraft("programming", draft.key!);
+await dc.articles.write({gallery: "programming", subject: "투표", content: ["골라줘"], aiVote: draft.key});
 ```
 
 ## 기타

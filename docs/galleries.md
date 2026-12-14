@@ -37,8 +37,6 @@ await dc.galleries.pumHistory("programming", 123);
 
 ## 검색 `dc.search`
 
-앱의 `_total_search_new.php`를 씁니다.
-
 ```ts
 const result = await dc.search.search("프로그래밍", {
     type: "search_main", // search_main | gall_name | wiki | gall_content | movie | pum_gall | default(자동완성)

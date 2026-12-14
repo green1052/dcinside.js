@@ -34,7 +34,7 @@ await dc.comments.search("programming", 123, undefined, {mine: true}); // 내 �
 ```ts
 await dc.comments.write("programming", 123, "댓글");
 
-// 답글: 부모 댓글을 그대로 넘깁니다. 앱처럼 부모의 user_id를 reple_id로 보냅니다.
+// 답글: 부모 댓글을 그대로 넘깁니다.
 const parent = result.comment_list![0]!;
 await dc.comments.reply("programming", 123, parent, "답글");
 
@@ -46,10 +46,18 @@ await dc.comments.write("programming", 123, {dccons: [{tag: inserted.img_tag!, d
 | 옵션 | 설명 |
 | --- | --- |
 | `parent`, `mention` | 답글 대상, 멘션 댓글 여부 |
+| `commentNo` | 수정할 댓글 번호. 있으면 수정 모드(`com_modify`)로 보냅니다 |
 | `article` | `articles.read()`의 `view_info`. 베스트 댓글 필드(`best_chk` 등)를 채웁니다 |
 | `captcha` | `{key, code}` |
 | `adultCode` | 성인 인증 코드(유동) |
 | `useGalleryNickname`, `bigDccon`, `textcon` | 갤닉, 큰 디시콘, 텍스트콘 색 |
+
+수정은 `modify()`로 하고, 수정 전에 `modifyInfo()`로 원문과 남은 수정 횟수를 받을 수 있습니다(로그인).
+
+```ts
+const info = await dc.comments.modifyInfo("programming", 123, 456);
+await dc.comments.modify("programming", 123, 456, "수정한 댓글");
+```
 
 보이스 댓글은 파일을 함께 올립니다.
 

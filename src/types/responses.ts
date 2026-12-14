@@ -1,20 +1,31 @@
-// 이 파일은 디시인사이드 공식 앱 5.3.20(100191)의 Gson 응답 모델에서 생성했습니다.
+// 이 파일은 디시인사이드 공식 앱 5.3.40(100222)의 Gson 응답 모델에서 생성했습니다.
 // 서버가 내려주는 키 이름을 그대로 쓰며, 모든 필드는 서버 사정에 따라 빠질 수 있어 optional입니다.
 
 // ── 공통 ────────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `com.dcinside.app.model.g0` */
+/** 앱 모델 `defpackage.fh4` */
+export interface ApiResultGaCommentDelete {
+    comment_type?: string;
+    user_type?: string;
+}
+
+/** 앱 모델 `defpackage.o0a` */
 export interface ApiResult {
     result?: string;
     cause?: string;
     carrier_vpn_ban?: boolean;
     msg?: string;
+    word?: string;
+    ga_comment_delete?: ApiResultGaCommentDelete;
+    dna_block_index?: number[];
+    bw_alert?: string;
 }
 
 // ── 인증 ────────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `com.dcinside.app.realm.J` */
+/** 앱 모델 `defpackage.r86` */
 export interface LoginResult {
+    auth_change?: number;
     user_no?: string;
     user_id?: string;
     name?: string;
@@ -33,7 +44,6 @@ export interface LoginResult {
     best_galler?: string;
     best_date?: string;
     is_security_code?: string;
-    auth_change?: number;
 }
 
 // ── 게시글 ───────────────────────────────────────────────────────────────────
@@ -52,12 +62,12 @@ export interface ProfileInfo {
 
 /** 앱 모델 `com.dcinside.app.response.PostHead` */
 export interface PostHead {
-    del_limit?: boolean;
     no?: number;
     name?: string;
     level?: number;
     selected?: boolean;
     recomm_unused?: boolean;
+    del_limit?: boolean;
 }
 
 /** 앱 모델 `com.dcinside.app.response.PostHeadPlaceHolder` */
@@ -68,6 +78,9 @@ export interface PostHeadPlaceHolder {
 
 /** 앱 모델 `com.dcinside.app.response.GalleryInfo` */
 export interface GalleryInfo {
+    use_auto_delete?: string;
+    use_secret?: string;
+    anonymous?: string;
     use_relation_no?: string;
     use_list_fix?: string;
     is_mini?: boolean;
@@ -84,14 +97,18 @@ export interface GalleryInfo {
     realname_gall?: boolean;
     head_text_up_dt?: number;
     type?: string;
+    use_realtime_best_exclusion?: boolean;
+    adrop_context_ids?: string;
+    category?: number;
+    gall_title?: string;
+    file_cnt?: number;
+    file_size?: number;
+    is_grant_major?: boolean;
     is_minor?: boolean;
     ser_total_page?: number;
     ser_pos?: string;
-    category?: number;
     no_write?: boolean;
-    gall_title?: string;
     captcha?: boolean;
-    file_cnt?: number;
     code_count?: number;
     is_adult?: boolean;
     is_lady?: number;
@@ -113,15 +130,13 @@ export interface GalleryInfo {
     gall_hide?: boolean;
     profile_img?: string;
     member_grant?: number;
-    file_size?: number;
-    use_auto_delete?: string;
-    is_grant_major?: boolean;
-    use_secret?: string;
-    anonymous?: string;
 }
 
 /** 앱 모델 `com.dcinside.app.response.PostItem` */
 export interface PostItem {
+    movie_icon?: string;
+    realtime_chk?: string;
+    realtime_l_chk?: string;
     realtime_color_icon?: boolean;
     adult_icon?: boolean;
     comment_memo?: string;
@@ -132,14 +147,16 @@ export interface PostItem {
     spoiler?: string;
     is_spoiler_headtext?: boolean;
     headnum?: string;
+    result?: string;
+    cause?: string;
+    subject?: string;
+    name?: string;
+    img_icon?: string;
     recommend?: number;
     voice_icon?: string;
     winnerta_icon?: string;
-    result?: string;
     recommend_icon?: string;
-    cause?: string;
     hit_chk?: string;
-    subject?: string;
     best_chk?: string;
     pum_chk?: string;
     hit?: number;
@@ -161,14 +178,9 @@ export interface PostItem {
     fixtop?: boolean;
     secret?: boolean;
     del_plan?: boolean;
-    name?: string;
-    movie_icon?: string;
-    img_icon?: string;
-    realtime_chk?: string;
-    realtime_l_chk?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.j` */
+/** 앱 모델 `defpackage.wd8` */
 export interface ArticleListResponse {
     result?: string;
     cause?: string;
@@ -180,52 +192,14 @@ export interface ArticleListResponse {
     is_illegal_keyword?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.model.PumInfo` */
-export interface PumInfo {
-    user_id?: string;
-    nickname?: string;
-    hit_cnt?: number;
-    gall_id?: string;
-    recommend_cnt?: number;
-    gall_no?: string;
-    comment_cnt?: number;
-    gall_name?: string;
-    regdate?: string;
-    gallercon?: string;
-    ip?: string;
-    delete_type?: string;
-    member_icon?: string;
-    memo?: string;
-    thumb?: string;
-    is_secret?: boolean;
-    "data-rel1"?: string;
-    "data-rel2"?: string;
-    "data-banned"?: number;
-    gall_type?: string;
-    subject?: string;
-}
-
-/** 앱 모델 `com.dcinside.app.model.U.a` */
-export interface ArticleViewResponseViewMain extends ApiResult {
-    recommend?: number;
-    recommend_member?: number;
-    nonrecommend?: number;
-    managerskill?: boolean;
-    nonrecomm_use?: boolean;
-    pum_cnt?: number;
-    pum_info?: PumInfo;
-    manager_block_img?: boolean;
-    memo?: string;
-}
-
 /** 앱 모델 `com.dcinside.app.model.OtherPost` */
 export interface OtherPost {
-    spoiler?: string;
     no?: number;
     subject?: string;
     ip?: string;
     name?: string;
     user_id?: string;
+    spoiler?: string;
 }
 
 /** 앱 모델 `com.dcinside.app.model.PrevPost` */
@@ -238,6 +212,9 @@ export interface NextPost extends OtherPost {
 
 /** 앱 모델 `com.dcinside.app.model.PostInfo` */
 export interface PostInfo {
+    headid?: number;
+    manager_situation?: string;
+    member_grant?: number;
     board_del_scope?: number;
     board_modify_scope?: number;
     del_time?: string;
@@ -256,10 +233,15 @@ export interface PostInfo {
     gall_nickname?: string;
     capture_nickname?: string;
     spoiler?: string;
+    galltitle?: string;
     is_spoiler_headtext?: boolean;
+    subject?: string;
     is_person?: boolean;
+    category?: number;
     prev_post?: PrevPost;
+    no?: number;
     next_post?: NextPost;
+    name?: string;
     realname_gall?: boolean;
     level?: string;
     is_manager_headtext?: boolean;
@@ -267,18 +249,16 @@ export interface PostInfo {
     profile_img?: string;
     member_icon?: number;
     prgall_img?: string;
-    galltitle?: string;
     gallercon?: string;
     not_allowed_pum?: boolean;
-    subject?: string;
     ip?: string;
     use_txtcon?: boolean;
-    category?: number;
     best_chk?: string;
     txtcon_target?: string;
     best_comid?: string;
     txtcon_limit?: string;
     best_comno?: number;
+    adrop_context_ids?: string;
     total_comment?: number;
     img_chk?: string;
     recommend_chk?: string;
@@ -297,20 +277,54 @@ export interface PostInfo {
     isNotice?: string;
     date_time?: string;
     head_text?: PostHead[];
-    no?: number;
-    headid?: number;
-    name?: string;
-    manager_situation?: string;
-    member_grant?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.model.U` */
+/** 앱 모델 `com.dcinside.app.model.PumInfo` */
+export interface PumInfo {
+    gall_id?: string;
+    gall_no?: string;
+    gall_name?: string;
+    gall_type?: string;
+    subject?: string;
+    user_id?: string;
+    nickname?: string;
+    hit_cnt?: number;
+    recommend_cnt?: number;
+    comment_cnt?: number;
+    regdate?: string;
+    gallercon?: string;
+    ip?: string;
+    delete_type?: string;
+    member_icon?: string;
+    memo?: string;
+    thumb?: string;
+    is_secret?: boolean;
+    "data-rel1"?: string;
+    "data-rel2"?: string;
+    phash?: string;
+    "data-banned"?: number;
+}
+
+/** 앱 모델 `defpackage.kn8.a` */
+export interface ArticleViewResponseViewMain extends ApiResult {
+    memo?: string;
+    recommend?: number;
+    recommend_member?: number;
+    nonrecommend?: number;
+    managerskill?: boolean;
+    nonrecomm_use?: boolean;
+    pum_cnt?: number;
+    pum_info?: PumInfo;
+    manager_block_img?: boolean;
+}
+
+/** 앱 모델 `defpackage.kn8` */
 export interface ArticleViewResponse extends ApiResult {
+    view_info?: PostInfo;
     view_main?: ArticleViewResponseViewMain;
     is_confirm_id?: boolean;
     refresh_join?: boolean;
     objection_url?: string;
-    view_info?: PostInfo;
 }
 
 /** 앱 모델 `com.dcinside.app.model.PostImage` */
@@ -319,10 +333,12 @@ export interface ArticleImage {
     cause?: string;
     img?: string;
     img_clone?: string;
+    name?: string;
 }
 
 /** 앱 모델 `com.dcinside.app.model.PostModify` */
 export interface ArticleModifyInfo extends ApiResult {
+    gall_id?: string;
     gall_no?: number;
     subject?: string;
     memo?: Record<string, string>[];
@@ -331,6 +347,7 @@ export interface ArticleModifyInfo extends ApiResult {
     file_size?: number;
     head_text?: PostHead[];
     poll?: Record<string, string>[];
+    aivote?: Record<string, string>[];
     movie?: Record<string, string>[];
     aiImg?: Record<string, string>[];
     fix?: boolean;
@@ -339,17 +356,17 @@ export interface ArticleModifyInfo extends ApiResult {
     use_ai_write?: boolean;
     is_manager_headtext?: boolean;
     headid?: number;
-    gall_id?: string;
+    use_realtime_best_exclusion?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.response.i` */
+/** 앱 모델 `defpackage.p68` */
 export interface ArticleDeleteResult {
     result?: boolean;
     cause?: string;
     del_limit?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.model.F` */
+/** 앱 모델 `defpackage.y16` */
 export interface ArticleVoteResult {
     result?: boolean;
     member?: string;
@@ -358,19 +375,15 @@ export interface ArticleVoteResult {
     carrier_vpn_ban?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.model.RelationData.c` */
-export interface RelatedGalleryArticlesTotal {
-    board_cnt?: string;
-}
-
 /** 앱 모델 `com.dcinside.app.model.RelationData.Follow` */
 export interface Follow {
-    is_new?: string;
     ko_name?: string;
     id?: string;
     minor?: boolean;
     mini?: boolean;
     gall_state?: string;
+    is_new?: string;
+    is_mutual?: boolean;
 }
 
 /** 앱 모델 `com.dcinside.app.model.RelationData.a` */
@@ -379,25 +392,16 @@ export interface RelatedGalleryArticlesGallery {
     followingList?: Follow[];
 }
 
-/** 앱 모델 `com.dcinside.app.model.RelationData.b` */
-export interface RelatedGalleryArticlesDccon {
-    package_idx?: number;
-    title?: string;
-    img?: string;
-    nick_name?: string;
-    description?: string;
-}
-
 /** 앱 모델 `com.dcinside.app.model.RelationData` */
 export interface RelatedGalleryArticles {
     result?: string;
     cause?: string;
-    total?: RelatedGalleryArticlesTotal[];
+    total?: unknown[];
     gallery?: RelatedGalleryArticlesGallery[];
-    dccon?: RelatedGalleryArticlesDccon[];
+    dccon?: unknown[];
 }
 
-/** 앱 모델 `com.dcinside.app.model.S` */
+/** 앱 모델 `defpackage.ad7` */
 export interface OgLink {
     result?: boolean;
     title?: string;
@@ -407,7 +411,7 @@ export interface OgLink {
     targetHref?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.i0` */
+/** 앱 모델 `defpackage.tub` */
 export interface ArticleTransferResultTransInfo {
     gallery_name?: string;
     memo?: string;
@@ -416,15 +420,27 @@ export interface ArticleTransferResultTransInfo {
     date?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.j0` */
+/** 앱 모델 `defpackage.vub` */
 export interface ArticleTransferResult extends ApiResult {
     trans_info?: ArticleTransferResultTransInfo;
 }
 
-/** 앱 모델 `com.dcinside.app.model.e0` */
+/** 앱 모델 `defpackage.wz9` */
 export interface PollFinishResult {
     result?: string;
     msg?: string;
+}
+
+/** 앱 모델 `com.dcinside.app.model.AiPoll` */
+export interface AiPoll extends ApiResult {
+    key?: string;
+    status?: string;
+    frame?: string;
+    title?: string;
+    options?: string[];
+    multi?: boolean;
+    permission?: string;
+    ends_at?: string;
 }
 
 // ── 댓글 ────────────────────────────────────────────────────────────────────
@@ -444,16 +460,29 @@ export interface TconInfo {
     font_color?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.m` */
+/** 앱 모델 `com.dcinside.app.model.DoubleTconInfo` */
+export interface DoubleTconInfo {
+    type?: string;
+    memo?: string;
+    bg_color?: string;
+    font_color?: string;
+    dccon?: string;
+    dccon_detail_idx?: string;
+    dccon_mp4?: string;
+}
+
+/** 앱 모델 `defpackage.ot9` */
 export interface CommentListResponseComment {
+    name?: string;
+    user_id?: string;
+    member_icon?: number;
+    gallercon?: string;
+    comment_memo?: string;
     ipData?: string;
     voice?: string;
     dccon?: string;
-    name?: string;
     dccon_type?: string;
-    user_id?: string;
     dccon_detail_idx?: string;
-    member_icon?: number;
     comment_no?: number;
     date_time?: string;
     level?: string;
@@ -465,11 +494,12 @@ export interface CommentListResponseComment {
     nonuser_num?: string;
     mention?: Mention;
     txtcon?: TconInfo;
-    gallercon?: string;
-    comment_memo?: string;
+    double_con?: DoubleTconInfo[];
+    is_modified?: boolean;
+    modify_remain?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.response.n` */
+/** 앱 모델 `defpackage.qt9` */
 export interface CommentListResponse {
     result?: string;
     cause?: string;
@@ -480,17 +510,25 @@ export interface CommentListResponse {
     preview_list?: CommentListResponseComment[];
 }
 
-/** 앱 모델 `com.dcinside.app.model.V` */
+/** 앱 모델 `defpackage.on8` */
 export interface CommentSearchResponseComment {
     no?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.model.W` */
+/** 앱 모델 `defpackage.pn8` */
 export interface CommentSearchResponse {
     result?: boolean;
     cause?: string;
     match_cnt?: number;
     comment_list?: CommentSearchResponseComment[];
+}
+
+/** 앱 모델 `defpackage.es1` */
+export interface CommentModifyResult {
+    result?: boolean;
+    cause?: string;
+    memo?: string;
+    modify_remain?: number;
 }
 
 // ── 갤러리 ───────────────────────────────────────────────────────────────────
@@ -504,12 +542,12 @@ export interface ManagerItem {
 
 /** 앱 모델 `com.dcinside.app.model.MiniInfo` */
 export interface MiniInfo {
-    write_scope?: string;
     gall_hide?: number;
     total_member?: number;
     member_limit?: number;
     list_scope?: string;
     view_scope?: string;
+    write_scope?: string;
 }
 
 /** 앱 모델 `com.dcinside.app.model.ManagerRecordData` */
@@ -526,6 +564,7 @@ export interface ManagerRecord {
 
 /** 앱 모델 `com.dcinside.app.model.MinorInfo` */
 export interface GalleryIntro extends ApiResult {
+    id?: string;
     ko_name?: string;
     img?: string;
     mgallery_desc?: string;
@@ -539,15 +578,15 @@ export interface GalleryIntro extends ApiResult {
     cate_name?: string;
     mini?: MiniInfo;
     person?: ManagerRecord;
-    id?: string;
+    entrust?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.model.D` */
+/** 앱 모델 `defpackage.kf4` */
 export interface PersonGalleryProfile extends ApiResult {
     profile?: ProfileInfo[];
 }
 
-/** 앱 모델 `com.dcinside.app.model.m0` */
+/** 앱 모델 `defpackage.x3c` */
 export interface UserGallogCount {
     result?: boolean;
     cause?: string;
@@ -555,14 +594,14 @@ export interface UserGallogCount {
     reply_cnt?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.recent.C3386d` */
+/** 앱 모델 `defpackage.al9` */
 export interface GalleryRankInfoGallery {
     id?: string;
     rank?: number;
     new_post?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.recent.C3394l` */
+/** 앱 모델 `defpackage.pm9` */
 export interface GalleryRankInfo {
     result?: boolean;
     gallery_list?: GalleryRankInfoGallery[];
@@ -570,29 +609,29 @@ export interface GalleryRankInfo {
 
 /** 앱 모델 `com.dcinside.app.model.MajorRanking` */
 export interface MajorGalleryRanking {
-    num?: number;
-    gall_state?: string;
     category?: string;
     link?: string;
     id?: string;
     rank_type?: string;
     rank?: number;
+    num?: number;
+    gall_state?: string;
 }
 
 /** 앱 모델 `com.dcinside.app.model.MinorRanking` */
 export interface MinorGalleryRanking {
-    rank?: number;
-    gall_state?: string;
-    job?: string;
     ko_name?: string;
-    job_detail?: string;
     link?: string;
     id?: string;
     rank_type?: string;
     rank_updown?: number;
+    rank?: number;
+    gall_state?: string;
+    job?: string;
+    job_detail?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.E` */
+/** 앱 모델 `defpackage.q16` */
 export interface RecommendArticle {
     thumb_img?: string;
     subject?: string;
@@ -600,7 +639,7 @@ export interface RecommendArticle {
     ko_name?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.G` */
+/** 앱 모델 `defpackage.ec6` */
 export interface LiveBestArticle {
     id?: string;
     no?: number;
@@ -616,7 +655,7 @@ export interface LiveBestArticle {
     recommend?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.model.H` */
+/** 앱 모델 `defpackage.fc6` */
 export interface MainContent {
     hit?: LiveBestArticle[];
     new_gallery?: LiveBestArticle[];
@@ -624,13 +663,13 @@ export interface MainContent {
     bestfix?: LiveBestArticle[];
 }
 
-/** 앱 모델 `com.dcinside.app.gallery.b` */
+/** 앱 모델 `defpackage.fu5` */
 export interface GalleryCategory {
     category_no?: number;
     category_name?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.gallery.c` */
+/** 앱 모델 `defpackage.su5` */
 export interface GalleryNameEntry {
     category?: number;
     name?: string;
@@ -639,12 +678,12 @@ export interface GalleryNameEntry {
     depth?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.k` */
+/** 앱 모델 `defpackage.v49` */
 export interface PumGalleryInfo extends ApiResult {
     gall_info?: GalleryInfo;
 }
 
-/** 앱 모델 `com.dcinside.app.response.l.a` */
+/** 앱 모델 `defpackage.c59.a` */
 export interface PumHistoryHistory {
     gall_id?: string;
     gall_no?: number;
@@ -658,14 +697,14 @@ export interface PumHistoryHistory {
     gallercon?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.l` */
+/** 앱 모델 `defpackage.c59` */
 export interface PumHistory extends ApiResult {
     history?: PumHistoryHistory[];
 }
 
 // ── 관리 ────────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `com.dcinside.app.gallery.history.b` */
+/** 앱 모델 `defpackage.py4` */
 export interface ManageHistoryResponseAvoid {
     nickname?: string;
     user_id?: string;
@@ -681,7 +720,7 @@ export interface ManageHistoryResponseAvoid {
     ip_user_avoid?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.gallery.history.c` */
+/** 앱 모델 `defpackage.od6` */
 export interface ManageHistoryResponse {
     result?: string;
     cause?: string;
@@ -694,14 +733,15 @@ export interface ManageHistoryResponse {
     category?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.g.a` */
+/** 앱 모델 `defpackage.qe6.a` */
 export interface ManagerInfoEntrustMember {
     no?: number;
     subject?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.g` */
+/** 앱 모델 `defpackage.qe6` */
 export interface ManagerInfo extends ApiResult {
+    master_id?: string;
     master_name?: string;
     situation?: string;
     dday?: number;
@@ -711,34 +751,33 @@ export interface ManagerInfo extends ApiResult {
     submanager?: ManagerItem[];
     entrust_member?: ManagerInfoEntrustMember[];
     request?: boolean;
-    master_id?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.f` */
-export interface ManagerEntrustResult extends ApiResult {
-    data?: number;
-}
-
-/** 앱 모델 `com.dcinside.app.model.J` */
+/** 앱 모델 `defpackage.se6` */
 export interface ManagerAppointResult extends ApiResult {
-    code?: string;
     reason?: string;
+    code?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.P` */
+/** 앱 모델 `defpackage.oe6` */
+export interface ManagerEntrustResult extends ApiResult {
+    data?: ManagerAppointResult[];
+}
+
+/** 앱 모델 `defpackage.iu6` */
 export interface ManagerActionResult extends ApiResult {
     state?: string;
 }
 
 // ── 검색 ────────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `com.dcinside.app.totalsearch.a.c` */
+/** 앱 모델 `defpackage.zqb.a` */
 export interface SearchResponseInfo {
     total_page?: number;
     type?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.totalsearch.a.f` */
+/** 앱 모델 `defpackage.zqb.b` */
 export interface SearchResponseGall {
     title?: string;
     content?: string;
@@ -762,7 +801,7 @@ export interface SearchResponseGall {
     info?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.totalsearch.a` */
+/** 앱 모델 `defpackage.zqb` */
 export interface SearchResponse {
     result?: string;
     cause?: string;
@@ -781,7 +820,7 @@ export interface SearchResponse {
 
 // ── 알림 ────────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `T.d.a` */
+/** 앱 모델 `defpackage.wa7.a` */
 export interface AlarmMessageListList {
     idx?: string;
     title?: string;
@@ -801,25 +840,25 @@ export interface AlarmMessageListList {
     comment_no?: number;
 }
 
-/** 앱 모델 `T.d` */
+/** 앱 모델 `defpackage.wa7` */
 export interface AlarmMessageList {
     lists?: AlarmMessageListList[];
 }
 
-/** 앱 모델 `T.e` */
+/** 앱 모델 `defpackage.ag8` */
 export interface ArticleAlarmConfig {
     self_article?: boolean;
     article?: boolean;
     user?: boolean;
 }
 
-/** 앱 모델 `T.f.d` */
+/** 앱 모델 `defpackage.a79.c` */
 export interface KeywordAlarmSubscriptionsListsUser {
     user_id?: string;
     nickname?: string;
 }
 
-/** 앱 모델 `T.f.b` */
+/** 앱 모델 `defpackage.a79.a` */
 export interface KeywordAlarmSubscriptionsLists {
     id?: string;
     ko_name?: string;
@@ -835,19 +874,19 @@ export interface KeywordAlarmSubscriptionsLists {
     user?: KeywordAlarmSubscriptionsListsUser[];
 }
 
-/** 앱 모델 `T.f` */
+/** 앱 모델 `defpackage.a79` */
 export interface KeywordAlarmSubscriptions {
     lists?: Record<string, KeywordAlarmSubscriptionsLists>;
     total?: number;
 }
 
-/** 앱 모델 `T.f.c` */
+/** 앱 모델 `defpackage.a79.b` */
 export interface AlarmSubscriptions {
     lists?: KeywordAlarmSubscriptionsLists[];
     total?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.model.Y` */
+/** 앱 모델 `defpackage.y69` */
 export interface AlarmSetting {
     use_yn?: number;
     keyword?: number;
@@ -863,10 +902,11 @@ export interface AlarmSetting {
     user_cnt?: number;
     recomm_article?: number;
     pum?: number;
+    guestbook?: number;
     img_comment?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.model.K` */
+/** 앱 모델 `defpackage.te6` */
 export interface MinorNotificationResponseDataAppoint {
     id?: string;
     Is_adult?: string;
@@ -876,7 +916,7 @@ export interface MinorNotificationResponseDataAppoint {
     status?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.L` */
+/** 앱 모델 `defpackage.ue6` */
 export interface MinorNotificationResponseDataBefired {
     id?: string;
     memo?: string;
@@ -884,20 +924,20 @@ export interface MinorNotificationResponseDataBefired {
     reg_dt?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.M` */
+/** 앱 모델 `defpackage.ve6` */
 export interface MinorNotificationResponseData {
     appoint?: MinorNotificationResponseDataAppoint[];
     befired?: MinorNotificationResponseDataBefired[];
 }
 
-/** 앱 모델 `com.dcinside.app.model.N` */
+/** 앱 모델 `defpackage.kf6` */
 export interface MinorNotificationResponse extends ApiResult {
     data?: MinorNotificationResponseData;
 }
 
 // ── 사용자 ───────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `com.dcinside.app.model.B` */
+/** 앱 모델 `defpackage.pv3` */
 export interface MyGalleryResponseMygall {
     gall_id?: string;
     gall_koname?: string;
@@ -906,13 +946,13 @@ export interface MyGalleryResponseMygall {
     is_person?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C` */
+/** 앱 모델 `defpackage.qv3` */
 export interface MyGalleryResponse extends ApiResult {
-    favori?: MyGalleryResponseMygall[];
     mygall?: MyGalleryResponseMygall[];
+    favori?: MyGalleryResponseMygall[];
 }
 
-/** 앱 모델 `com.dcinside.app.model.I` */
+/** 앱 모델 `defpackage.pe6` */
 export interface ManagedGalleryMymanage {
     gall_id?: string;
     gall_koname?: string;
@@ -922,29 +962,29 @@ export interface ManagedGalleryMymanage {
     transfer?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.e` */
+/** 앱 모델 `defpackage.nd6` */
 export interface ManagedGallery extends ApiResult {
     mymanageList?: ManagedGalleryMymanage[];
 }
 
-/** 앱 모델 `com.dcinside.app.response.h` */
+/** 앱 모델 `defpackage.k37` */
 export interface JoinedMiniGalleries extends ApiResult {
+    myjoinmini_in?: MyGalleryResponseMygall[];
     myjoinmini_hold?: MyGalleryResponseMygall[];
     myjoinmini_out?: MyGalleryResponseMygall[];
-    myjoinmini_in?: MyGalleryResponseMygall[];
 }
 
-/** 앱 모델 `com.dcinside.app.response.c` */
+/** 앱 모델 `defpackage.kt5` */
 export interface MiniGalleryJoinResponse extends ApiResult {
     join_question?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.d` */
+/** 앱 모델 `defpackage.lt5` */
 export interface MiniGalleryJoinConfirmResult extends ApiResult {
     status?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2682n` */
+/** 앱 모델 `defpackage.lu0` */
 export interface HitconSettingResult {
     result?: string;
     cause?: string;
@@ -957,20 +997,20 @@ export interface ScrapFolder {
     name?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.p` */
+/** 앱 모델 `defpackage.l9a` */
 export interface ScrapFolderList {
     result?: boolean;
     cause?: string;
     folder_list?: ScrapFolder[];
 }
 
-/** 앱 모델 `com.dcinside.app.response.s` */
+/** 앱 모델 `defpackage.laa` */
 export interface ScrapFolderResult {
     result?: boolean;
     cause?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.r` */
+/** 앱 모델 `defpackage.jaa` */
 export interface ScrapShareResult {
     result?: string;
     cause?: string;
@@ -980,7 +1020,7 @@ export interface ScrapShareResult {
     folder?: ScrapFolder[];
 }
 
-/** 앱 모델 `com.dcinside.app.response.q` */
+/** 앱 모델 `defpackage.baa` */
 export interface ScrapShareMultiResult {
     result?: boolean;
     cause?: string;
@@ -990,23 +1030,24 @@ export interface ScrapShareMultiResult {
 
 // ── 디시콘 ───────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `com.dcinside.app.model.C2689v` */
+/** 앱 모델 `defpackage.vd2` */
 export interface DCConListResponseTab {
     package_idx?: number;
     title?: string;
     img?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2687t` */
+/** 앱 모델 `defpackage.td2` */
 export interface DCConItem extends ApiResult {
+    detail_idx?: number;
     package_idx?: number;
     title?: string;
     img?: string;
     fav?: number;
-    detail_idx?: number;
+    use?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2688u` */
+/** 앱 모델 `defpackage.ud2` */
 export interface DCConListResponse {
     result?: string;
     cause?: string;
@@ -1015,7 +1056,7 @@ export interface DCConListResponse {
     hasFav?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2685q.b` */
+/** 앱 모델 `defpackage.od2.b` */
 export interface DCConPackageDetailInfo {
     package_idx?: string;
     main_img?: string;
@@ -1027,12 +1068,12 @@ export interface DCConPackageDetailInfo {
     reg_date?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2685q.a` */
+/** 앱 모델 `defpackage.od2.a` */
 export interface DCConPackageDetailDetail {
     img?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2685q` */
+/** 앱 모델 `defpackage.od2` */
 export interface DCConPackageDetail {
     result?: boolean;
     cause?: string;
@@ -1040,56 +1081,64 @@ export interface DCConPackageDetail {
     detail?: DCConPackageDetailDetail[];
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2692y` */
+/** 앱 모델 `defpackage.gf2` */
 export interface DCConBuyResult extends ApiResult {
     code?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2691x` */
+/** 앱 모델 `defpackage.pe2` */
 export interface DCConInsertResult extends ApiResult {
+    img_src?: string;
     alt?: string;
     img_tag?: string;
-    img_src?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.response.b` */
+/** 앱 모델 `defpackage.hk2` */
 export interface DCConSettingList extends ApiResult {
-    unuse_list?: DCConItem[];
     use_list?: DCConItem[];
+    unuse_list?: DCConItem[];
 }
 
 /** 앱 모델 `com.dcinside.app.model.BigDcconResult` */
 export interface BigDCConResult {
-    article_cnt?: number;
-    comment_cnt?: number;
-    result_status?: string;
     result?: boolean;
-    cause?: string;
     expire?: number;
     article_limit?: number;
     comment_limit?: number;
     day_limit?: number;
+    article_cnt?: number;
+    comment_cnt?: number;
+    result_status?: string;
+    cause?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.A` */
+/** 앱 모델 `defpackage.gk2` */
 export interface DCConFolderResult {
     result?: string;
     cause?: string;
     message?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.r` */
+/** 앱 모델 `defpackage.qd2` */
 export interface DCConFolderListTab {
     name?: string;
     hide?: number;
 }
 
-/** 앱 모델 `com.dcinside.app.model.C2686s` */
+/** 앱 모델 `defpackage.rd2` */
 export interface DCConFolderList {
     result?: string;
     cause?: string;
     tab?: DCConFolderListTab[];
     list?: DCConItem[][];
+}
+
+/** 앱 모델 `defpackage.ok2` */
+export interface DCConSearchResult {
+    result?: string;
+    cause?: string;
+    tab?: DCConListResponseTab[];
+    list?: DCConItem[];
 }
 
 // ── 업로드 ───────────────────────────────────────────────────────────────────
@@ -1111,7 +1160,7 @@ export interface VideoInfoResult {
     mv_no?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.n0` */
+/** 앱 모델 `defpackage.qmc` */
 export interface VoiceDownloadResult {
     result?: boolean;
     cause?: string;
@@ -1131,25 +1180,25 @@ export interface AutoImage {
     extension?: string;
 }
 
-/** 앱 모델 `X.a` */
+/** 앱 모델 `defpackage.mf0` */
 export interface AutoImageList extends ApiResult {
+    id?: string;
     ko_name?: string;
     random?: string;
     use?: string;
     main_image?: number;
     imgInfo?: AutoImage[];
-    id?: string;
 }
 
-/** 앱 모델 `X.b` */
+/** 앱 모델 `defpackage.rf0` */
 export interface AutoImageSettingResult extends ApiResult {
+    gallery_id?: string;
     main_image?: number;
     random?: string;
     use?: string;
-    gallery_id?: string;
 }
 
-/** 앱 모델 `X.c` */
+/** 앱 모델 `defpackage.ii4` */
 export interface AutoImageGalleryListImgInfo {
     id?: string;
     ko_name?: string;
@@ -1159,104 +1208,19 @@ export interface AutoImageGalleryListImgInfo {
     images?: AutoImage[];
 }
 
-/** 앱 모델 `X.d` */
+/** 앱 모델 `defpackage.ji4` */
 export interface AutoImageGalleryList extends ApiResult {
     imgInfo?: AutoImageGalleryListImgInfo[];
 }
 
-/** 앱 모델 `X.e` */
+/** 앱 모델 `defpackage.e37` */
 export interface AutoImageUploadResult extends ApiResult {
     imgInfo?: AutoImage[];
 }
 
-// ── AI 이미지 ────────────────────────────────────────────────────────────────
-
-/** 앱 모델 `com.dcinside.app.write.menu.ai.type.LoraModel` */
-export interface LoraModel {
-    add_prompt?: string;
-    image_src?: string;
-    name?: string;
-    idx?: number;
-    promptAccent?: string;
-    type?: string;
-    prompt_type?: string;
-    default?: string;
-    prompt?: string;
-}
-
-/** 앱 모델 `com.dcinside.app.write.menu.ai.type.AiSampleList` */
-export interface AiSampleList {
-    ani?: string[];
-    real?: string[];
-}
-
-/** 앱 모델 `com.dcinside.app.model.AiImageStatusResult` */
-export interface AiImageStatus {
-    styles?: string[];
-    lora_list?: Record<string, LoraModel>;
-    models?: Record<string, string>;
-    result?: boolean;
-    generate_cnt?: number;
-    set_cnt?: number;
-    prompts?: string[];
-    samples?: AiSampleList;
-}
-
-/** 앱 모델 `com.dcinside.app.model.C2675g` */
-export interface AiImageInsertResult {
-    result?: boolean;
-    msg?: string;
-    data?: string;
-    ct_img?: string;
-    limit?: boolean;
-}
-
-/** 앱 모델 `com.dcinside.app.model.AiPromptLoadItem` */
-export interface AiPromptLoadItem {
-    idx?: number;
-    mno?: number;
-    title?: string;
-    prompt?: string;
-    negative_prompt?: string;
-}
-
-/** 앱 모델 `com.dcinside.app.model.C2679k` */
-export interface AiPromptListResult {
-    result?: boolean;
-    msg?: string;
-    prompt_list?: AiPromptLoadItem[];
-    list_cnt?: number;
-}
-
-/** 앱 모델 `com.dcinside.app.model.C2681m` */
-export interface AiResampleResult {
-    result?: boolean;
-    msg?: string;
-    filename?: string;
-}
-
-/** 앱 모델 `com.dcinside.app.model.C2680l` */
-export interface AiFillPromptsResult {
-    result?: boolean;
-    prompts?: string;
-    msg?: string;
-}
-
-/** 앱 모델 `com.dcinside.app.write.menu.ai.type.c` */
-export interface AiCharacterPromptResultData {
-    name?: string;
-    prompt?: string;
-}
-
-/** 앱 모델 `com.dcinside.app.write.menu.ai.type.b` */
-export interface AiCharacterPromptResult {
-    result?: boolean;
-    data?: AiCharacterPromptResultData[];
-}
-
 // ── 앱 ─────────────────────────────────────────────────────────────────────
 
-/** 앱 모델 `com.dcinside.app.model.C2669a` */
+/** 앱 모델 `defpackage.s4` */
 export interface AppCheck {
     result?: boolean;
     cause?: string;
@@ -1268,13 +1232,13 @@ export interface AppCheck {
     force?: boolean;
 }
 
-/** 앱 모델 `com.dcinside.app.model.l0` */
+/** 앱 모델 `defpackage.d3c` */
 export interface AppUpdateNotice {
     ver?: string;
     notice?: string;
 }
 
-/** 앱 모델 `com.dcinside.app.model.Q` */
+/** 앱 모델 `defpackage.na7` */
 export interface AppNotice {
     notice?: string;
     memo2?: string;
@@ -1294,8 +1258,10 @@ export interface ResponseMap {
     OgLink: OgLink;
     ArticleTransferResult: ArticleTransferResult;
     PollFinishResult: PollFinishResult;
+    AiPoll: AiPoll;
     CommentListResponse: CommentListResponse;
     CommentSearchResponse: CommentSearchResponse;
+    CommentModifyResult: CommentModifyResult;
     GalleryIntro: GalleryIntro;
     PersonGalleryProfile: PersonGalleryProfile;
     UserGallogCount: UserGallogCount;
@@ -1340,6 +1306,7 @@ export interface ResponseMap {
     BigDCConResult: BigDCConResult;
     DCConFolderResult: DCConFolderResult;
     DCConFolderList: DCConFolderList;
+    DCConSearchResult: DCConSearchResult;
     VideoUploadResult: VideoUploadResult;
     VideoInfoResult: VideoInfoResult;
     VoiceDownloadResult: VoiceDownloadResult;
@@ -1347,12 +1314,6 @@ export interface ResponseMap {
     AutoImageSettingResult: AutoImageSettingResult;
     AutoImageGalleryList: AutoImageGalleryList;
     AutoImageUploadResult: AutoImageUploadResult;
-    AiImageStatus: AiImageStatus;
-    AiImageInsertResult: AiImageInsertResult;
-    AiPromptListResult: AiPromptListResult;
-    AiResampleResult: AiResampleResult;
-    AiFillPromptsResult: AiFillPromptsResult;
-    AiCharacterPromptResult: AiCharacterPromptResult;
     AppCheck: AppCheck;
     AppUpdateNotice: AppUpdateNotice;
     AppNotice: AppNotice;
