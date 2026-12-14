@@ -4,28 +4,19 @@ import {json, makeClient} from "./helpers";
 
 describe("normalize (app Gson rules)", () => {
     test("scalars", () => {
-        expect(normalize(12, "s")).toBe("12");
-        expect(normalize(true, "s")).toBe("true");
-        expect(normalize(null, "s")).toBeUndefined();
-
-        // IntTypeAdapter: null/"" -> 0, boolean -> 1/0, numeric string -> int
-        expect(normalize("42", "i")).toBe(42);
-        expect(normalize("", "i")).toBe(0);
-        expect(normalize(null, "i")).toBe(0);
-        expect(normalize(true, "i")).toBe(1);
-        expect(normalize("abc", "i")).toBeUndefined();
-
-        expect(normalize("1.5", "n")).toBe(1.5);
-        expect(normalize("", "n")).toBeUndefined();
-
-        expect(normalize("true", "b")).toBe(true);
-        expect(normalize("Y", "b")).toBe(true);
-        expect(normalize(0, "b")).toBe(false);
+        const cases: [unknown, string, unknown][] = [
+            [12, "s", "12"], [true, "s", "true"], [null, "s", undefined],
+            // IntTypeAdapter: null/"" -> 0, boolean -> 1/0
+            ["42", "i", 42], ["", "i", 0], [null, "i", 0], [true, "i", 1], ["abc", "i", undefined],
+            ["1.5", "n", 1.5], ["", "n", undefined],
+            ["true", "b", true], ["Y", "b", true], [0, "b", false]
+        ];
+        for (const [value, spec, expected] of cases) expect(normalize(value, spec)).toBe(expected);
     });
 
     test("models keep unknown keys and drop values that cannot be converted", () => {
-        const result = normalize({no: "100", subject: 7, extra: "kept", member_icon: "x"}, "PostItem");
-        expect(result).toEqual({no: 100, subject: "7", extra: "kept"});
+        expect(normalize({no: "100", subject: 7, extra: "kept", member_icon: "x"}, "PostItem"))
+            .toEqual({no: 100, subject: "7", extra: "kept"});
     });
 
     test("arrays accept PHP-style numeric-key objects", () => {

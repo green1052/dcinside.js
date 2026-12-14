@@ -1,8 +1,8 @@
 import {describe, expect, test} from "bun:test";
 import {APP} from "../src";
-import {json, loggedIn, makeClient} from "./helpers";
+import {json, loggedIn, makeClient, only} from "./helpers";
 
-const html = (body: string) => new Response(`<!DOCTYPE html><html><body>${body}</body></html>`, {headers: {"content-type": "text/html"}});
+const page = (body: string) => new Response(`<!DOCTYPE html><html><body>${body}</body></html>`, {headers: {"content-type": "text/html"}});
 
 /** 실제 m.dcinside.com 갤로그 마크업을 줄인 가짜 데이터입니다. */
 const POSTS = `
@@ -52,12 +52,13 @@ const GUESTBOOK = `
 </ul>`;
 
 describe("GallogApi", () => {
-    test("parses post list, counts and next page with the WebView user agent", async () => {
-        const {dc, requests} = makeClient(() => html(POSTS));
+    test("posts parses the list, counts and next page with the WebView user agent", async () => {
+        const {dc, requests} = makeClient(() => page(POSTS));
         const result = await dc.gallog.posts("tester");
+        const req = only(requests);
 
-        expect(requests[0]!.url.toString()).toBe("https://m.dcinside.com/gallog/tester?menu=G_all&page=1");
-        expect(requests[0]!.raw.headers.get("user-agent")).toBe(APP.webViewUserAgent);
+        expect(req.url.toString()).toBe("https://m.dcinside.com/gallog/tester?menu=G_all&page=1");
+        expect(req.raw.headers.get("user-agent")).toBe(APP.webViewUserAgent);
         expect(result.counts).toEqual({all: 1203, board: 1200, minor: 3, mini: 0, person: 0});
         expect(result.nextPage).toBe(2);
         expect(result.public).toBe(true);
@@ -67,8 +68,8 @@ describe("GallogApi", () => {
         }]);
     });
 
-    test("comments use R-menus and keep the original title", async () => {
-        const {dc, requests} = makeClient(() => html(COMMENTS));
+    test("comments read the R-menus and keep the original title", async () => {
+        const {dc, requests} = makeClient(() => page(COMMENTS));
         const result = await dc.gallog.comments("tester", {category: "mini", page: 3});
 
         expect(requests[0]!.fields).toEqual({menu: "I", page: "3"});
@@ -77,13 +78,13 @@ describe("GallogApi", () => {
     });
 
     test("logged-in requests add app_id/confirm_id like the app", async () => {
-        const {dc, requests} = makeClient(() => html(POSTS), loggedIn);
+        const {dc, requests} = makeClient(() => page(POSTS), loggedIn);
         await dc.gallog.posts("tester", {category: "minor"});
         expect(requests[0]!.fields).toEqual({menu: "E", page: "1", confirm_id: "myid", app_id: "APP"});
     });
 
     test("guestbook entries", async () => {
-        const {dc} = makeClient(() => html(GUESTBOOK));
+        const {dc} = makeClient(() => page(GUESTBOOK));
         expect(await dc.gallog.guestbook("tester")).toEqual([
             {nickname: "친구", userId: "friend", text: "안녕", date: "2026.10.01 11:30:52", secret: true}
         ]);
@@ -91,9 +92,10 @@ describe("GallogApi", () => {
 
     test("resolveGallery adds mi$/pr$ prefixes from gall_type", async () => {
         const {dc, requests} = makeClient(() => json({gall_id: "abc"}));
-        expect(await dc.gallog.resolveGallery({gallCode: "9", gallType: "I"})).toBe("mi$abc");
-        expect(await dc.gallog.resolveGallery({gallCode: "9", gallType: "P"})).toBe("pr$abc");
-        expect(await dc.gallog.resolveGallery({gallCode: "9", gallType: "G"})).toBe("abc");
+        const item = {gallCode: "9"};
+        expect(await dc.gallog.resolveGallery({...item, gallType: "I"})).toBe("mi$abc");
+        expect(await dc.gallog.resolveGallery({...item, gallType: "P"})).toBe("pr$abc");
+        expect(await dc.gallog.resolveGallery({...item, gallType: "G"})).toBe("abc");
         expect(requests[0]!.url.toString()).toBe("https://m.dcinside.com/gallog/list-direct");
         expect(requests[0]!.fields).toEqual({gall_code: "9", gall_type: "I"});
     });
