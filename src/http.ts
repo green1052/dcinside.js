@@ -42,7 +42,9 @@ type Typed<K extends ResponseName> = RequestOptions & { as: K };
 /** HTTP 레이어가 인증 정보를 얻고 갱신하는 통로입니다. `DCInside`가 연결합니다. */
 export interface AuthContext {
     appId(): Promise<string>;
+
     refreshAppId(): Promise<unknown>;
+
     /** 저장된 로그인 정보로 다시 로그인합니다. 로그인 세션이 없거나 재로그인이 실패하면 `false`입니다. */
     relogin(): Promise<boolean>;
 }
@@ -77,14 +79,18 @@ export class Http {
         } as RequestInit);
     }
 
-    get<K extends ResponseName>(url: string, query: Fields, options: Typed<K> & { list: true }): Promise<ResponseMap[K][]>;
+    get<K extends ResponseName>(url: string, query: Fields, options: Typed<K> & {
+        list: true
+    }): Promise<ResponseMap[K][]>;
     get<K extends ResponseName>(url: string, query: Fields, options: Typed<K>): Promise<ResponseMap[K]>;
     get<T = unknown>(url: string, query?: Fields, options?: RequestOptions): Promise<T>;
     get(url: string, query: Fields = {}, options: RequestOptions = {}): Promise<unknown> {
         return this.send("GET", url, query, options);
     }
 
-    post<K extends ResponseName>(url: string, fields: Fields, options: Typed<K> & { list: true }): Promise<ResponseMap[K][]>;
+    post<K extends ResponseName>(url: string, fields: Fields, options: Typed<K> & {
+        list: true
+    }): Promise<ResponseMap[K][]>;
     post<K extends ResponseName>(url: string, fields: Fields, options: Typed<K>): Promise<ResponseMap[K]>;
     post<T = unknown>(url: string, fields?: Fields, options?: RequestOptions): Promise<T>;
     post(url: string, fields: Fields = {}, options: RequestOptions = {}): Promise<unknown> {

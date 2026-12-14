@@ -1,6 +1,10 @@
 import {HOST} from "../constants";
 import type {Fields, ResponseName} from "../http";
-import type {ApiResult, AutoImageGalleryList, AutoImageList, AutoImageSettingResult,
+import type {
+    ApiResult,
+    AutoImageGalleryList,
+    AutoImageList,
+    AutoImageSettingResult,
     ResponseMap
 } from "../types/responses";
 import {indexed} from "../util";
@@ -30,8 +34,15 @@ export class AutoImageApi extends Api {
     }
 
     /** 자동짤 사용/랜덤 여부를 바꿉니다. `random: true`면 랜덤, 아니면 사용 여부입니다. (`autozzal/setting`) */
-    async setting(enabled: boolean, options: { random?: boolean; gallery?: string } = {}): Promise<AutoImageSettingResult> {
-        return this.zzalPost("AutoImageSettingResult", "setting", {mode: options.random ? "random" : "use", use: enabled, id: options.gallery ?? GLOBAL});
+    async setting(enabled: boolean, options: {
+        random?: boolean;
+        gallery?: string
+    } = {}): Promise<AutoImageSettingResult> {
+        return this.zzalPost("AutoImageSettingResult", "setting", {
+            mode: options.random ? "random" : "use",
+            use: enabled,
+            id: options.gallery ?? GLOBAL
+        });
     }
 
     /** 대표 자동짤을 정합니다. (`autozzal/main_image`) */
@@ -55,10 +66,16 @@ export class AutoImageApi extends Api {
     }
 
     private async zzalGet<K extends ResponseName>(as: K, path: string, query: Fields): Promise<ResponseMap[K]> {
-        return this.get(as, `${HOST.app}/api/autozzal/${path}`, {confirm_id: this.requireLogin().userId, client_id: await this.clientToken(), ...query});
+        return this.get(as, `${HOST.app}/api/autozzal/${path}`, {
+            confirm_id: this.requireLogin().userId,
+            client_id: await this.clientToken(), ...query
+        });
     }
 
     private async zzalPost<K extends ResponseName>(as: K, path: string, fields: Fields): Promise<ResponseMap[K]> {
-        return this.post(as, `${HOST.app}/api/autozzal/${path}`, {confirm_id: this.requireLogin().userId, client_id: await this.clientToken(), ...fields});
+        return this.post(as, `${HOST.app}/api/autozzal/${path}`, {
+            confirm_id: this.requireLogin().userId,
+            client_id: await this.clientToken(), ...fields
+        });
     }
 }

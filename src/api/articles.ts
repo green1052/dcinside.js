@@ -264,7 +264,10 @@ export class ArticleApi extends Api {
 
     /** 연관 갤러리/디시콘 정보입니다. (`relation_list.php`) */
     async related(gallery: string): Promise<RelatedGalleryArticles> {
-        return this.post("RelatedGalleryArticles", `${HOST.app}/api/relation_list.php`, {id: gallery, client_token: await this.clientToken()});
+        return this.post("RelatedGalleryArticles", `${HOST.app}/api/relation_list.php`, {
+            id: gallery,
+            client_token: await this.clientToken()
+        });
     }
 
     /** 링크 미리보기(OG 태그)를 가져옵니다. (`oglink`) */
@@ -274,7 +277,10 @@ export class ArticleApi extends Api {
 
     /** 내 글 이전(갤러리 이동) 정보를 조회합니다. (`my_transfer`) */
     async transferInfo(no: number): Promise<ArticleTransferResult> {
-        return this.post("ArticleTransferResult", `${HOST.app}/api/my_transfer`, {confirm_id: this.requireLogin().userId, no});
+        return this.post("ArticleTransferResult", `${HOST.app}/api/my_transfer`, {
+            confirm_id: this.requireLogin().userId,
+            no
+        });
     }
 
     /** 내 글 이전을 취소합니다. (`cancel_transfer`) */
@@ -323,7 +329,11 @@ export class ArticleApi extends Api {
 
     /** 투표를 종료합니다. (`m.dcinside.com/poll/finish`) */
     async finishPoll(conKey: string, poll: string, password?: string): Promise<PollFinishResult> {
-        return this.post("PollFinishResult", `${HOST.mobile}/poll/finish`, {con_key: conKey, poll, pw: password}, {appId: false});
+        return this.post("PollFinishResult", `${HOST.mobile}/poll/finish`, {
+            con_key: conKey,
+            poll,
+            pw: password
+        }, {appId: false});
     }
 
     /** AI 투표 초안을 생성합니다. 응답의 `key`를 `write({aiVote})`에 넘기세요. (`aivote/create`) */

@@ -1,5 +1,11 @@
 import {HOST} from "../constants";
-import type {ApiResult, AutoImageUploadResult, VideoInfoResult, VideoUploadResult, VoiceDownloadResult} from "../types/responses";
+import type {
+    ApiResult,
+    AutoImageUploadResult,
+    VideoInfoResult,
+    VideoUploadResult,
+    VoiceDownloadResult
+} from "../types/responses";
 import {javaUrlEncode} from "../util";
 import {Api} from "./context";
 
@@ -14,14 +20,21 @@ export interface MovieInfo {
 export class UploadApi extends Api {
     /** 이미지를 미리 올립니다(자동짤 등에서 씀). (`upload_img_auto.php`) */
     async images(files: Blob[]): Promise<AutoImageUploadResult> {
-        const fields: Record<string, Blob | string | undefined> = {confirm_id: this.userId, client_id: await this.clientToken()};
+        const fields: Record<string, Blob | string | undefined> = {
+            confirm_id: this.userId,
+            client_id: await this.clientToken()
+        };
         files.forEach((file, index) => (fields[`upload[${index}]`] = file));
         return this.post("AutoImageUploadResult", `${HOST.upload}/upload_img_auto.php`, fields);
     }
 
     /** 동영상을 올립니다. 결과로 `movieInfo()`를 등록하세요. (`m4up4.dcinside.com/movie_upload_v1.php`) */
     async movie(gallery: string, file: Blob): Promise<VideoUploadResult> {
-        return this.post("VideoUploadResult", `${HOST.movie}/movie_upload_v1.php`, {id: gallery, thum_count: "1", avatar: file}, {appId: false});
+        return this.post("VideoUploadResult", `${HOST.movie}/movie_upload_v1.php`, {
+            id: gallery,
+            thum_count: "1",
+            avatar: file
+        }, {appId: false});
     }
 
     /** 올린 동영상의 정보를 등록합니다. (`movie/insert-mvinfo`) */
@@ -52,7 +65,10 @@ export class UploadApi extends Api {
     }
 
     /** 보이스 리플(음성 게시물)을 올립니다. 익명이면 `name`이 닉네임입니다. (`_app_vr_board.php`) */
-    async voice(gallery: string, file: File, options: { name?: string; downloadable?: boolean } = {}): Promise<ApiResult> {
+    async voice(gallery: string, file: File, options: {
+        name?: string;
+        downloadable?: boolean
+    } = {}): Promise<ApiResult> {
         return this.post("ApiResult", `${HOST.upload}/_app_vr_board.php`, {
             gall_id: gallery,
             upfile: file,

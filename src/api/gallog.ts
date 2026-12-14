@@ -143,7 +143,13 @@ export class GallogApi extends Api {
             .map(([, gallCode, no, gallType, body]) => parseItem(gallCode!, no!, gallType!, body!));
         const next = new RegExp(`menu=${menu}&amp;page=(\\d+)" class="next"`).exec(html)?.[1]
             ?? (html.includes(`menu=${menu}&amp;page=${page + 1}"`) ? String(page + 1) : null);
-        return {items, counts, public: !/class="btn-mline ntc-line-ingray">비공개/.test(html), page, nextPage: next ? Number(next) : null};
+        return {
+            items,
+            counts,
+            public: !/class="btn-mline ntc-line-ingray">비공개/.test(html),
+            page,
+            nextPage: next ? Number(next) : null
+        };
     }
 
     private async page(userId: string, query: Record<string, string | number>): Promise<string> {

@@ -57,7 +57,10 @@ export class NotificationApi extends Api {
 
     /** 지운 알림을 되살립니다. `data`는 앱이 저장해 둔 복원 데이터(JSON)입니다. (`alarm/restore`) */
     async restoreMessages(data: unknown): Promise<ApiResult> {
-        return this.alarmPost("ApiResult", "restore", {restore_type: "del_restore", restore_data: JSON.stringify(data)});
+        return this.alarmPost("ApiResult", "restore", {
+            restore_type: "del_restore",
+            restore_data: JSON.stringify(data)
+        });
     }
 
     /** 알림 설정입니다. (`alarm/setting`) */
@@ -86,7 +89,14 @@ export class NotificationApi extends Api {
     }
 
     /** 글 알림을 구독합니다. */
-    async subscribeArticle(input: { gallery: string; no: number; galleryName: string; nickname: string; subject: string; writeTime?: string }): Promise<ApiResult> {
+    async subscribeArticle(input: {
+        gallery: string;
+        no: number;
+        galleryName: string;
+        nickname: string;
+        subject: string;
+        writeTime?: string
+    }): Promise<ApiResult> {
         return this.alarmPost("ApiResult", "article", {
             id: input.gallery,
             no: input.no,
@@ -108,8 +118,18 @@ export class NotificationApi extends Api {
     }
 
     /** 이용자 새 글 알림을 구독합니다. */
-    async subscribeUser(input: { gallery: string; galleryName?: string; userId: string; nickname?: string }): Promise<ApiResult> {
-        return this.alarmPost("ApiResult", "user", {id: input.gallery, ko_name: input.galleryName, user_id: input.userId, nickname: input.nickname});
+    async subscribeUser(input: {
+        gallery: string;
+        galleryName?: string;
+        userId: string;
+        nickname?: string
+    }): Promise<ApiResult> {
+        return this.alarmPost("ApiResult", "user", {
+            id: input.gallery,
+            ko_name: input.galleryName,
+            user_id: input.userId,
+            nickname: input.nickname
+        });
     }
 
     async unsubscribeUser(gallery: string, userId: string): Promise<ApiResult> {
@@ -177,12 +197,19 @@ export class NotificationApi extends Api {
 
     /** 마이너 갤러리 매니저 관련 알림(임명/해임)입니다. (`alarm/minor-notification`) */
     async minorNotification(gallery: string): Promise<MinorNotificationResponse> {
-        return this.post("MinorNotificationResponse", `${HOST.app}/alarm/minor-notification`, {id: gallery, confirm_id: this.requireLogin().userId});
+        return this.post("MinorNotificationResponse", `${HOST.app}/alarm/minor-notification`, {
+            id: gallery,
+            confirm_id: this.requireLogin().userId
+        });
     }
 
     /** 마이너 갤러리 알림을 확인 처리합니다. (`alarm/minor-notificationconfirm`) */
     async confirmMinorNotification(gallery: string, no: number): Promise<ApiResult> {
-        return this.post("ApiResult", `${HOST.app}/alarm/minor-notificationconfirm`, {id: gallery, confirm_id: this.requireLogin().userId, no});
+        return this.post("ApiResult", `${HOST.app}/alarm/minor-notificationconfirm`, {
+            id: gallery,
+            confirm_id: this.requireLogin().userId,
+            no
+        });
     }
 
     private async alarmGet<K extends ResponseName>(as: K, path: string, query: Fields): Promise<ResponseMap[K]> {

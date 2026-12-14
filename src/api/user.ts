@@ -8,11 +8,11 @@ import type {
     MiniGalleryJoinConfirmResult,
     MiniGalleryJoinResponse,
     MyGalleryResponse,
+    ResponseMap,
     ScrapFolderList,
     ScrapFolderResult,
     ScrapShareMultiResult,
-    ScrapShareResult,
-    ResponseMap
+    ScrapShareResult
 } from "../types/responses";
 import {indexed} from "../util";
 import {Api} from "./context";
@@ -35,12 +35,19 @@ export class UserApi extends Api {
 
     /** 즐겨찾기에 갤러리를 추가합니다. (`mygall_modify.php`, `favori_gall`) */
     async addFavorite(gallery: string, name: string): Promise<ApiResult> {
-        return this.userPost("ApiResult", "api/mygall_modify.php", {gall_nm: name, gall_id: gallery, mode: "favori_gall"});
+        return this.userPost("ApiResult", "api/mygall_modify.php", {
+            gall_nm: name,
+            gall_id: gallery,
+            mode: "favori_gall"
+        });
     }
 
     /** 즐겨찾기 순서를 바꿉니다. 갤러리 ID를 원하는 순서대로 넘기세요. */
     async sortFavorites(galleries: string[]): Promise<ApiResult> {
-        return this.userPost("ApiResult", "api/mygall_modify.php", {...indexed("gall_array", galleries), mode: "favori_gall_sort"});
+        return this.userPost("ApiResult", "api/mygall_modify.php", {
+            ...indexed("gall_array", galleries),
+            mode: "favori_gall_sort"
+        });
     }
 
     /** 즐겨찾기를 모두 지웁니다. */
@@ -80,7 +87,10 @@ export class UserApi extends Api {
 
     /** 힛콘(베스트콘) 사용 여부를 조회/변경합니다. 인자를 생략하면 조회만 합니다. (`m.dcinside.com/aside/usehitcon`) */
     async hitcon(use?: boolean): Promise<HitconSettingResult> {
-        return this.post("HitconSettingResult", `${HOST.mobile}/aside/usehitcon`, {confirm_id: this.requireLogin().userId, use_bestcon: use});
+        return this.post("HitconSettingResult", `${HOST.mobile}/aside/usehitcon`, {
+            confirm_id: this.requireLogin().userId,
+            use_bestcon: use
+        });
     }
 
     /** 스크랩 폴더 목록입니다. (`scrap-folder`) */
@@ -115,7 +125,10 @@ export class UserApi extends Api {
 
     /** 여러 글을 한 폴더에 스크랩합니다. (`share-scrap-multi`) */
     async addScraps(folderNo: number, targets: ScrapTarget[]): Promise<ScrapShareMultiResult> {
-        return this.scrap("ScrapShareMultiResult", "share-scrap-multi", {f_no: folderNo, scrap_list: JSON.stringify(targets)});
+        return this.scrap("ScrapShareMultiResult", "share-scrap-multi", {
+            f_no: folderNo,
+            scrap_list: JSON.stringify(targets)
+        });
     }
 
     /** 스크랩을 지웁니다. (`del-scrap`) */

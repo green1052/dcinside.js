@@ -50,7 +50,11 @@ export class DCConApi extends Api {
 
     /** 본문/댓글에 넣을 디시콘 태그(`img_tag`)를 받습니다. (`insert`) */
     async insert(dccon: DCConRef): Promise<DCConInsertResult> {
-        return this.dccon("DCConInsertResult", {package_idx: dccon.package_idx, detail_idx: dccon.detail_idx, type: "insert"});
+        return this.dccon("DCConInsertResult", {
+            package_idx: dccon.package_idx,
+            detail_idx: dccon.detail_idx,
+            type: "insert"
+        });
     }
 
     /** 탭 정렬/숨김 설정입니다. (`setting`) */
@@ -88,7 +92,11 @@ export class DCConApi extends Api {
 
     /** 폴더 이름/아이콘을 바꿉니다. `icons`는 앱이 보내는 아이콘 값입니다. */
     async updateFolder(oldName: string, newName: string, icons?: string): Promise<DCConFolderResult> {
-        return this.rest("DCConFolderResult", "folder/update", {old_folder_name: oldName, new_folder_name: newName, icons});
+        return this.rest("DCConFolderResult", "folder/update", {
+            old_folder_name: oldName,
+            new_folder_name: newName,
+            icons
+        });
     }
 
     /** 폴더 순서를 저장합니다. */

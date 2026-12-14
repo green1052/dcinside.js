@@ -142,7 +142,13 @@ export class Auth {
             auth_mode: options.otp ? "otp" : undefined
         }, {raw: true});
 
-        if (result.result === true && result.user_id) return {type: "login", id, password, userId: result.user_id, result};
+        if (result.result === true && result.user_id) return {
+            type: "login",
+            id,
+            password,
+            userId: result.user_id,
+            result
+        };
 
         const cause = result.cause ?? "로그인에 실패했습니다.";
         if (result.is_otp === "1" || /otp|2차/i.test(cause)) throw new OtpRequiredError(cause, result);
@@ -169,7 +175,10 @@ export class Auth {
 
     /** `SHA-256("dcArdchk_" + app_check.date)` 입니다. */
     private async valueToken(): Promise<string> {
-        const check = first(await this.http.get(`${HOST.json2}/json0/app_check_A_rina_one_new.php`, {}, {appId: false, raw: true}));
+        const check = first(await this.http.get(`${HOST.json2}/json0/app_check_A_rina_one_new.php`, {}, {
+            appId: false,
+            raw: true
+        }));
         const date = check["date"];
         if (typeof date !== "string" || !date) throw new DCInsideError("app_check 응답에 date가 없습니다.");
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`dcArdchk_${date}`));
@@ -180,7 +189,11 @@ export class Auth {
         // checkin과 Firebase Installation은 서로 의존하지 않습니다.
         const [checkin, authToken] = await Promise.all([this.checkin ?? this.androidCheckin(), this.firebaseInstallation()]);
         this.checkin = checkin;
-        const token = await this.register(authToken, {"X-subtype": FIREBASE.sender, sender: FIREBASE.sender, "X-scope": "*"});
+        const token = await this.register(authToken, {
+            "X-subtype": FIREBASE.sender,
+            sender: FIREBASE.sender,
+            "X-scope": "*"
+        });
         // 앱이 구독하는 토픽입니다. 토큰 사용과는 무관하므로 기다리지 않고, 실패는 무시합니다.
         void Promise.allSettled(["/topics/DcRefreshRemoteConfig", "/topics/DcShowNoticeMessage"].map((topic) =>
             this.register(authToken, {"X-gcm.topic": topic, "X-subtype": token, sender: token, "X-scope": topic})));

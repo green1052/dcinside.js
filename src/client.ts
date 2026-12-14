@@ -75,15 +75,6 @@ export class DCInside {
         this.app = new AppApi(ctx);
     }
 
-    /** 저장된 아이디/비밀번호로 앱처럼 `login_quick` 재로그인합니다. 실패하면 `login_normal`로 한 번 더 시도합니다. */
-    private async relogin(): Promise<boolean> {
-        const session = this.session;
-        if (session?.type !== "login") return false;
-        this.session = await this.auth.login(session.id, session.password, {mode: "login_quick"})
-            .catch(() => this.auth.login(session.id, session.password));
-        return true;
-    }
-
     /** 로그인하고 세션으로 씁니다. */
     async login(id: string, password: string, options?: LoginOptions): Promise<LoginSession> {
         const session = await this.auth.login(id, password, options);
@@ -100,5 +91,14 @@ export class DCInside {
     logout(): this {
         this.session = null;
         return this;
+    }
+
+    /** 저장된 아이디/비밀번호로 앱처럼 `login_quick` 재로그인합니다. 실패하면 `login_normal`로 한 번 더 시도합니다. */
+    private async relogin(): Promise<boolean> {
+        const session = this.session;
+        if (session?.type !== "login") return false;
+        this.session = await this.auth.login(session.id, session.password, {mode: "login_quick"})
+            .catch(() => this.auth.login(session.id, session.password));
+        return true;
     }
 }

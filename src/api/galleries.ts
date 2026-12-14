@@ -40,7 +40,10 @@ const HOT_URL: Record<GalleryKind, string> = {
 export class GalleryApi extends Api {
     /** 갤러리 소개/매니저/미니갤 정보입니다. 메인 갤러리는 `main: true`를 넘기세요. (`minor_info`, `gall_info`) */
     async info(gallery: string, options: { main?: boolean } = {}): Promise<GalleryIntro> {
-        return this.post("GalleryIntro", `${HOST.app}/api/${options.main ? "gall_info" : "minor_info"}`, {id: gallery, user_id: this.userId});
+        return this.post("GalleryIntro", `${HOST.app}/api/${options.main ? "gall_info" : "minor_info"}`, {
+            id: gallery,
+            user_id: this.userId
+        });
     }
 
     /** 인물 갤러리 프로필입니다. (`person_profile`) */

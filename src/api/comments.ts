@@ -89,7 +89,9 @@ export class CommentApi extends Api {
     }
 
     /** 글 안에서 댓글을 검색합니다. `mine: true`면 내 댓글만 찾습니다. (`search_comment`) */
-    async search(gallery: string, no: number, keyword?: string, options: { mine?: boolean } = {}): Promise<CommentSearchResponse> {
+    async search(gallery: string, no: number, keyword?: string, options: {
+        mine?: boolean
+    } = {}): Promise<CommentSearchResponse> {
         return this.get("CommentSearchResponse", `${HOST.app}/api/search_comment`, {
             id: gallery,
             no,
@@ -147,7 +149,10 @@ export class CommentApi extends Api {
     }
 
     /** 보이스 댓글(음성 파일 + 텍스트)을 답니다. (`upload.dcinside.com/_app_upload.php`) */
-    async writeVoice(gallery: string, no: number, file: File, options: CommentWriteOptions & { text?: string; downloadable?: boolean } = {}): Promise<ApiResult> {
+    async writeVoice(gallery: string, no: number, file: File, options: CommentWriteOptions & {
+        text?: string;
+        downloadable?: boolean
+    } = {}): Promise<ApiResult> {
         const session = this.requireSession();
         const {id: _, no: __, ...target} = this.target(gallery, no, options);
         return this.post("ApiResult", `${HOST.upload}/_app_upload.php`, {
@@ -158,7 +163,11 @@ export class CommentApi extends Api {
             upfile: file,
             user_no: session.type === "login" ? session.result.user_no : undefined,
             ...(session.type === "anonymous"
-                ? {adult_code: options.adultCode, comment_nick: javaUrlEncode(session.nickname), password: session.password}
+                ? {
+                    adult_code: options.adultCode,
+                    comment_nick: javaUrlEncode(session.nickname),
+                    password: session.password
+                }
                 : {user_id: session.userId}),
             client_token: await this.clientToken(),
             comment_txt: options.text ? javaUrlEncode(options.text) : undefined,

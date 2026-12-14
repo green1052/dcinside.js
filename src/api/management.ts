@@ -75,13 +75,25 @@ export class ManagementApi extends Api {
 
     /** 오늘의 글로 고정합니다. (`fixtoday`) */
     async fixToday(gallery: string, no: number): Promise<ApiResult> {
-        return this.post("ApiResult", `${HOST.app}/api/fixtoday`, {user_id: this.requireLogin().userId, id: gallery, no});
+        return this.post("ApiResult", `${HOST.app}/api/fixtoday`, {
+            user_id: this.requireLogin().userId,
+            id: gallery,
+            no
+        });
     }
 
     /** 글의 이미지를 차단합니다. (`management/{종류}/blockImg/{id}`) */
-    async blockImage(gallery: string, no: number, target: ImageBlockTarget & { imgSrc: string; subject: string }): Promise<ApiResult> {
+    async blockImage(gallery: string, no: number, target: ImageBlockTarget & {
+        imgSrc: string;
+        subject: string
+    }): Promise<ApiResult> {
         return this.post("ApiResult", this.managementUrl(gallery, "blockImg"), {
-            confirm_id: this.requireLogin().userId, no, rel1: target.rel1, rel2: target.rel2, imgSrc: target.imgSrc, subject: target.subject
+            confirm_id: this.requireLogin().userId,
+            no,
+            rel1: target.rel1,
+            rel2: target.rel2,
+            imgSrc: target.imgSrc,
+            subject: target.subject
         });
     }
 
@@ -93,7 +105,12 @@ export class ManagementApi extends Api {
     }
 
     /** 관리 내역입니다. (`managehistory`) */
-    async history(gallery: string, options: { category?: ManageHistoryCategory; page?: number; mine?: boolean; search?: string } = {}): Promise<ManageHistoryResponse> {
+    async history(gallery: string, options: {
+        category?: ManageHistoryCategory;
+        page?: number;
+        mine?: boolean;
+        search?: string
+    } = {}): Promise<ManageHistoryResponse> {
         return this.post("ManageHistoryResponse", `${HOST.app}/api/managehistory`, {
             confirm_id: this.requireLogin().userId,
             id: gallery,
@@ -106,12 +123,19 @@ export class ManagementApi extends Api {
 
     /** 매니저/부매니저 정보와 위임 가능 회원입니다. (`manager_info`) */
     async managerInfo(gallery: string): Promise<ManagerInfo> {
-        return this.post("ManagerInfo", `${HOST.app}/api/manager_info`, {confirm_id: this.requireLogin().userId, id: gallery});
+        return this.post("ManagerInfo", `${HOST.app}/api/manager_info`, {
+            confirm_id: this.requireLogin().userId,
+            id: gallery
+        });
     }
 
     /** 매니저 위임을 신청합니다. (`manager_entrust`) */
     async entrust(gallery: string, memo: string): Promise<ManagerEntrustResult> {
-        return this.post("ManagerEntrustResult", `${HOST.app}/api/manager_entrust`, {confirm_id: this.requireLogin().userId, entrust_memo: memo, id: gallery});
+        return this.post("ManagerEntrustResult", `${HOST.app}/api/manager_entrust`, {
+            confirm_id: this.requireLogin().userId,
+            entrust_memo: memo,
+            id: gallery
+        });
     }
 
     /** 매니저 임명 제안에 응답합니다. (`minor/minor-appointagreemanager`) */
@@ -175,7 +199,11 @@ export class ManagementApi extends Api {
     }
 
     private request(gallery: string, no: number, fields: Record<string, string | number>): Promise<ManagerActionResult> {
-        return this.post("ManagerActionResult", `${HOST.app}/api/_manager_request.php`, {id: gallery, user_id: this.requireLogin().userId, no, ...fields});
+        return this.post("ManagerActionResult", `${HOST.app}/api/_manager_request.php`, {
+            id: gallery,
+            user_id: this.requireLogin().userId,
+            no, ...fields
+        });
     }
 
     private managementUrl(gallery: string, action: string): string {
@@ -188,7 +216,13 @@ export class ManagementApi extends Api {
 function formatDate(date: Date | undefined): string {
     if (!date) return "";
     const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
     }).formatToParts(date).map((part) => [part.type, part.value]));
     return `${parts["year"]}.${parts["month"]}.${parts["day"]} ${parts["hour"]}:${parts["minute"]}`;
 }

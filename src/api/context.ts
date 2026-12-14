@@ -9,6 +9,7 @@ type Options = Omit<RequestOptions, "as" | "list">;
 export interface ApiContext {
     http: Http;
     auth: Auth;
+
     session(): Session | null;
 }
 
@@ -19,6 +20,12 @@ export abstract class Api {
 
     protected get http(): Http {
         return this.ctx.http;
+    }
+
+    /** 로그인했으면 `user_id`, 아니면 `undefined`입니다. 앱의 `confirm_id`/`user_id` 필드에 씁니다. */
+    protected get userId(): string | undefined {
+        const session = this.ctx.session();
+        return session?.type === "login" ? session.userId : undefined;
     }
 
     /** GET을 보내고 응답을 `as` 모델로 정규화합니다. */
@@ -38,12 +45,6 @@ export abstract class Api {
 
     protected postList<K extends ResponseName>(as: K, url: string, fields: Fields = {}, options: Options = {}): Promise<ResponseMap[K][]> {
         return this.http.post(url, fields, {...options, as, list: true});
-    }
-
-    /** 로그인했으면 `user_id`, 아니면 `undefined`입니다. 앱의 `confirm_id`/`user_id` 필드에 씁니다. */
-    protected get userId(): string | undefined {
-        const session = this.ctx.session();
-        return session?.type === "login" ? session.userId : undefined;
     }
 
     /** FCM `client_token`입니다. 앱에서는 `client_id`라는 이름으로도 보냅니다. */
