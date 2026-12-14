@@ -4,7 +4,6 @@
 //   bun scripts/gen-types.ts <jadx 출력>/sources src/types
 // 새 앱 버전에서 모델 클래스 이름(난독화)이 바뀌면 아래 TOP 표를 고쳐야 합니다.
 import {existsSync, readFileSync, writeFileSync} from "node:fs";
-import {APP} from "../src";
 
 const root = process.argv[2]!;
 const outDir = process.argv[3]!;
@@ -184,8 +183,7 @@ function resolveConst(expr: string, owner: string, src: string): string {
 
 const names = new Map<string, string>();
 const used = new Set<string>();
-const sections = new Map<string, string[]>();
-let currentSection = "";
+const decls: string[] = [];
 const readable = (simple: string) => simple.length > 3 && !/^C\d+[a-z]?$/.test(simple) && /^[A-Z]/.test(simple);
 const pascal = (s: string) => s.replace(/(^|[_\-\s]+)([a-z0-9])/gi, (_, __, c: string) => c.toUpperCase());
 const unique = (n: string) => {
@@ -239,7 +237,7 @@ function emit(fqcn: string, hint: string, top?: string): string {
         const vals = [...ownLevel(loc.body).matchAll(/(?:@com\.google\.gson\.annotations\.c\(("[^"]*")\)\s*)?\n\s*([A-Z_0-9]+)\(("[^"]*")?/g)]
             .map((v) => JSON.stringify(v[1] ? JSON.parse(v[1]) : v[3] ? JSON.parse(v[3]) : v[2]));
         enums.add(name);
-        push(`/** 앱 모델 \`${fqcn}\` */\nexport type ${name} = ${vals.length ? vals.join(" | ") : "string"};`);
+        decls.push(`export type ${name} = ${vals.length ? vals.join(" | ") : "string"};`);
         return name;
     }
     const own = ownLevel(loc.body);
@@ -261,42 +259,27 @@ function emit(fqcn: string, hint: string, top?: string): string {
     for (const [key, type] of pending) {
         const prop = /^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key);
         const [ts, spec] = tsType(FIELD_TYPES[fqcn]?.[key] ?? type, fqcn, name + pascal(key));
-        lines.push(`    ${prop}?: ${ts};`);
+        lines.push(`${prop}?: ${ts};`);
         fields[key] = spec;
     }
     schema.set(name, fields);
-    push(`/** 앱 모델 \`${fqcn}\` */\nexport interface ${name}${parent} {\n${lines.join("\n")}${lines.length ? "\n" : ""}}`);
+    decls.push(`export interface ${name}${parent} {${lines.join(" ")}}`);
     return name;
 }
 
-function push(decl: string) {
-    sections.get(currentSection)!.push(decl);
-}
-
-for (const [section, entries] of Object.entries(TOP)) {
-    currentSection = section;
-    sections.set(section, []);
+for (const entries of Object.values(TOP)) {
     for (const [fqcn, name] of Object.entries(entries)) { used.add(name); names.set(fqcn, name); }
 }
 // 내부 모델 이름은 첫 필드에서 지어서 필드 순서가 바뀌면 달라집니다. 이미 공개한 이름은 여기서 고정합니다.
 for (const [fqcn, name] of Object.entries({"defpackage.kn8.a": "ArticleViewResponseViewMain", "defpackage.pv3": "MyGalleryResponseMygall"})) { used.add(name); names.set(fqcn, name); }
-for (const [section, entries] of Object.entries(TOP)) {
-    currentSection = section;
+for (const entries of Object.values(TOP)) {
     for (const [fqcn, name] of Object.entries(entries)) emit(fqcn, name, name);
 }
 
-let out = `// 이 파일은 디시인사이드 공식 앱 ${APP.versionName}(${APP.versionCode})의 Gson 응답 모델에서 생성했습니다.
-// 서버가 내려주는 키 이름을 그대로 쓰며, 모든 필드는 서버 사정에 따라 빠질 수 있어 optional입니다.
-`;
-for (const [section, decls] of sections) {
-    if (!decls.length) continue;
-    out += `\n// ── ${section} ${"─".repeat(Math.max(0, 70 - section.length))}\n\n${decls.join("\n\n")}\n`;
-}
 const topNames = Object.values(TOP).flatMap((entries) => Object.values(entries));
-out += `\n/** \`Http\`의 \`as\` 옵션에 쓰는 응답 이름과 타입입니다. */\nexport interface ResponseMap {\n${topNames.map((n) => `    ${n}: ${n};`).join("\n")}\n}\n`;
+const out = `${decls.join("\n")}\n/** \`Http\`의 \`as\` 옵션에 쓰는 응답 이름과 타입입니다. */\nexport interface ResponseMap {${topNames.map((n) => `${n}: ${n};`).join(" ")}}\n`;
 writeFileSync(`${outDir}/responses.ts`, out);
 
-// 모델 이름 → {키: 스펙}. JSON이라 선언 파일(.d.ts)에 값이 실리지 않습니다. diff가 보기 좋게 모델당 한 줄입니다.
-const lines = [...schema].sort(([a], [b]) => a.localeCompare(b)).map(([name, fields]) => `${JSON.stringify(name)}:${JSON.stringify(fields)}`);
-writeFileSync(`${outDir}/schema.json`, `{\n${lines.join(",\n")}\n}\n`);
-console.log(`${[...sections.values()].flat().length} declarations`);
+// 모델 이름 → {키: 스펙}. JSON이라 선언 파일(.d.ts)에 값이 실리지 않습니다.
+writeFileSync(`${outDir}/schema.json`, JSON.stringify(Object.fromEntries([...schema].sort(([a], [b]) => a.localeCompare(b)))) + "\n");
+console.log(`${decls.length} declarations`);
