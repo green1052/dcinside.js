@@ -2,53 +2,53 @@
 
 각 메서드가 실제로 호출하는 앱 엔드포인트입니다.
 
-## `dc.articles`
+## `dc.articles` / `dc.gallery(id)`
 
 | 메서드 | 엔드포인트 |
 | --- | --- |
-| `articles.list()` | `GET app.dcinside.com/api/gall_list_new.php` |
-| `articles.pages()` | `(위 메서드 사용)` |
-| `articles.read()` | `GET app.dcinside.com/api/gall_view_new.php` |
-| `articles.images()` | `GET app.dcinside.com/api/view_img.php` |
-| `articles.write()` | `POST upload.dcinside.com/_app_write_api.php` |
-| `articles.modifyInfo()` | `POST app.dcinside.com/api/gall_modify.php` |
-| `articles.delete()` | `POST app.dcinside.com/api/gall_del.php` |
-| `articles.upvote()` | `POST app.dcinside.com/api/_recommend_up.php` |
-| `articles.downvote()` | `POST app.dcinside.com/api/_recommend_down.php` |
+| `gallery.list()` | `GET app.dcinside.com/api/gall_list_new.php` |
+| `gallery.pages()` | `(위 메서드 사용)` |
+| `article.read()` | `GET app.dcinside.com/api/gall_view_new.php` |
+| `article.images()` | `GET app.dcinside.com/api/view_img.php` |
+| `gallery.write()` | `POST upload.dcinside.com/_app_write_api.php` |
+| `article.modifyInfo()` | `POST app.dcinside.com/api/gall_modify.php` |
+| `article.delete()` | `POST app.dcinside.com/api/gall_del.php` |
+| `article.upvote()` | `POST app.dcinside.com/api/_recommend_up.php` |
+| `article.downvote()` | `POST app.dcinside.com/api/_recommend_down.php` |
 | `articles.bestRecommend()` | `POST app.dcinside.com/bestcontent/recommend` |
-| `articles.related()` | `POST app.dcinside.com/api/relation_list.php` |
+| `gallery.related()` | `POST app.dcinside.com/api/relation_list.php` |
 | `articles.linkPreview()` | `POST app.dcinside.com/api/oglink` |
 | `articles.transferInfo()` | `POST app.dcinside.com/api/my_transfer` |
 | `articles.cancelTransfer()` | `POST app.dcinside.com/api/cancel_transfer` |
-| `articles.reportUrl()` | `URL m.dcinside.com/api/report.php` |
-| `articles.createPoll()` | `POST upload.dcinside.com/_app_vote_upload.php` |
-| `articles.modifyPoll()` | `POST app.dcinside.com/api/votemodify` |
+| `article.reportUrl()` | `URL m.dcinside.com/api/report.php` |
+| `gallery.createPoll()` | `POST upload.dcinside.com/_app_vote_upload.php` |
+| `article.modifyPoll()` | `POST app.dcinside.com/api/votemodify` |
 | `articles.finishPoll()` | `POST m.dcinside.com/poll/finish` |
-| `articles.createAiPoll()` | `POST app.dcinside.com/api/aivote/create` |
-| `articles.aiPollDraft()` | `POST app.dcinside.com/api/aivote/draft` |
-| `articles.saveAiPollDraft()` | `POST app.dcinside.com/api/aivote/draft_save` |
+| `gallery.createAiPoll()` | `POST app.dcinside.com/api/aivote/create` |
+| `gallery.aiPollDraft()` | `POST app.dcinside.com/api/aivote/draft` |
+| `gallery.saveAiPollDraft()` | `POST app.dcinside.com/api/aivote/draft_save` |
 
-## `dc.comments`
-
-| 메서드 | 엔드포인트 |
-| --- | --- |
-| `comments.list()` | `GET app.dcinside.com/api/comment_new.php` |
-| `comments.pages()` | `(위 메서드 사용)` |
-| `comments.imageComments()` | `GET app.dcinside.com/api/img_comment_list` |
-| `comments.search()` | `GET app.dcinside.com/api/search_comment` |
-| `comments.write()` | `POST app.dcinside.com/api/comment_ok.php` |
-| `comments.reply()` | `(위 메서드 사용)` |
-| `comments.modify()` | `POST app.dcinside.com/api/comment_ok.php (mode=com_modify)` |
-| `comments.modifyInfo()` | `POST app.dcinside.com/api/comment_modify` |
-| `comments.writeVoice()` | `POST upload.dcinside.com/_app_upload.php` |
-| `comments.delete()` | `POST app.dcinside.com/api/comment_del.php` |
-
-## `dc.galleries`
+## `dc.gallery(id).article(no).comments`
 
 | 메서드 | 엔드포인트 |
 | --- | --- |
-| `galleries.info()` | `POST app.dcinside.com/api/minor_info` (메인: `gall_info`) |
-| `galleries.personProfile()` | `GET app.dcinside.com/api/person_profile` |
+| `article.comments.list()` | `GET app.dcinside.com/api/comment_new.php` |
+| `article.comments.pages()` | `(위 메서드 사용)` |
+| `article.comments.imageComments()` | `GET app.dcinside.com/api/img_comment_list` |
+| `article.comments.search()` | `GET app.dcinside.com/api/search_comment` |
+| `article.comments.write()` | `POST app.dcinside.com/api/comment_ok.php` |
+| `article.comments.reply()` | `(위 메서드 사용)` |
+| `article.comments.modify()` | `POST app.dcinside.com/api/comment_ok.php (mode=com_modify)` |
+| `article.comments.modifyInfo()` | `POST app.dcinside.com/api/comment_modify` |
+| `article.comments.writeVoice()` | `POST upload.dcinside.com/_app_upload.php` |
+| `article.comments.delete()` | `POST app.dcinside.com/api/comment_del.php` |
+
+## `dc.galleries` / `dc.gallery(id)`
+
+| 메서드 | 엔드포인트 |
+| --- | --- |
+| `gallery.info()` | `POST app.dcinside.com/api/minor_info` (메인: `gall_info`) |
+| `gallery.personProfile()` | `GET app.dcinside.com/api/person_profile` |
 | `galleries.gallogCount()` | `GET app.dcinside.com/api/usergallogcnt` |
 | `galleries.rank()` | `GET app.dcinside.com/api/gallery_rank` |
 | `galleries.ranking()` | `GET json2.dcinside.com/json1/ranking_gallery.php`, `json1/{m,mi,pr}gallmain/*_ranking.php` |
@@ -58,9 +58,9 @@
 | `galleries.liveBest()` | `GET app.dcinside.com/bestcontent/livebest` |
 | `galleries.categories()` | `GET json2.dcinside.com/json3/category_name.php` |
 | `galleries.names()` | `GET json2.dcinside.com/json3/gall_name.php` |
-| `galleries.pumInfo()` | `GET app.dcinside.com/api/pum/gall_info` |
-| `galleries.pumHistory()` | `GET app.dcinside.com/api/pum/history` |
-| `galleries.uploadRestriction()` | `GET app.dcinside.com/api/chk_upload_restriction` |
+| `gallery.pumInfo()` | `GET app.dcinside.com/api/pum/gall_info` |
+| `article.pumHistory()` | `GET app.dcinside.com/api/pum/history` |
+| `gallery.uploadRestriction()` | `GET app.dcinside.com/api/chk_upload_restriction` |
 
 ## `dc.gallog`
 
@@ -82,7 +82,7 @@
 | --- | --- |
 | `search.search()` | `POST app.dcinside.com/api/_total_search_new.php` |
 
-## `dc.notifications`
+## `dc.notifications` / `dc.gallery(id).notifications`
 
 | 메서드 | 엔드포인트 |
 | --- | --- |
@@ -93,42 +93,42 @@
 | `notifications.restoreMessages()` | `POST app.dcinside.com/api/alarm/restore` |
 | `notifications.settings()` | `GET app.dcinside.com/api/alarm/setting` |
 | `notifications.updateSettings()` | `POST app.dcinside.com/api/alarm/setting` |
-| `notifications.setReceive()` | `POST app.dcinside.com/api/alarm/receive` |
-| `notifications.articleConfig()` | `GET app.dcinside.com/api/alarm/get_article_config` |
+| `gallery.notifications.setReceive()` | `POST app.dcinside.com/api/alarm/receive` |
+| `gallery.notifications.articleConfig()` | `GET app.dcinside.com/api/alarm/get_article_config` |
 | `notifications.articles()` | `GET app.dcinside.com/api/alarm/article` |
-| `notifications.subscribeArticle()` | `POST app.dcinside.com/api/alarm/article` |
-| `notifications.unsubscribeArticle()` | `POST app.dcinside.com/api/alarm/del_article` |
-| `notifications.users()` | `GET app.dcinside.com/api/alarm/user` |
-| `notifications.subscribeUser()` | `POST app.dcinside.com/api/alarm/user` |
-| `notifications.unsubscribeUser()` | `POST app.dcinside.com/api/alarm/del_user` |
-| `notifications.keywords()` | `GET app.dcinside.com/api/alarm/keyword` |
-| `notifications.subscribeKeyword()` | `POST app.dcinside.com/api/alarm/keyword` |
-| `notifications.unsubscribeKeyword()` | `POST app.dcinside.com/api/alarm/del_keyword` |
-| `notifications.unsubscribeAllKeywords()` | `POST app.dcinside.com/api/alarm/del_keyword_all` |
+| `gallery.notifications.subscribeArticle()` | `POST app.dcinside.com/api/alarm/article` |
+| `gallery.notifications.unsubscribeArticle()` | `POST app.dcinside.com/api/alarm/del_article` |
+| `gallery.notifications.users()` | `GET app.dcinside.com/api/alarm/user` |
+| `gallery.notifications.subscribeUser()` | `POST app.dcinside.com/api/alarm/user` |
+| `gallery.notifications.unsubscribeUser()` | `POST app.dcinside.com/api/alarm/del_user` |
+| `gallery.notifications.keywords()` | `GET app.dcinside.com/api/alarm/keyword` |
+| `gallery.notifications.subscribeKeyword()` | `POST app.dcinside.com/api/alarm/keyword` |
+| `gallery.notifications.unsubscribeKeyword()` | `POST app.dcinside.com/api/alarm/del_keyword` |
+| `gallery.notifications.unsubscribeAllKeywords()` | `POST app.dcinside.com/api/alarm/del_keyword_all` |
 | `notifications.recommends()` | `GET app.dcinside.com/api/alarm/recomm` |
-| `notifications.subscribeRecommend()` | `POST app.dcinside.com/api/alarm/recomm` |
-| `notifications.unsubscribeRecommend()` | `POST app.dcinside.com/api/alarm/del_recomm` |
+| `gallery.notifications.subscribeRecommend()` | `POST app.dcinside.com/api/alarm/recomm` |
+| `gallery.notifications.unsubscribeRecommend()` | `POST app.dcinside.com/api/alarm/del_recomm` |
 | `notifications.notices()` | `GET app.dcinside.com/api/alarm/notify` |
-| `notifications.subscribeNotice()` | `POST app.dcinside.com/api/alarm/notify` |
-| `notifications.unsubscribeNotice()` | `POST app.dcinside.com/api/alarm/del_notify` |
-| `notifications.subscribeComment()` | `POST app.dcinside.com/api/comment_del.php` |
-| `notifications.minorNotification()` | `POST app.dcinside.com/alarm/minor-notification` |
-| `notifications.confirmMinorNotification()` | `POST app.dcinside.com/alarm/minor-notificationconfirm` |
+| `gallery.notifications.subscribeNotice()` | `POST app.dcinside.com/api/alarm/notify` |
+| `gallery.notifications.unsubscribeNotice()` | `POST app.dcinside.com/api/alarm/del_notify` |
+| `gallery.notifications.subscribeComment()` | `POST app.dcinside.com/api/comment_del.php` |
+| `gallery.notifications.minorNotification()` | `POST app.dcinside.com/alarm/minor-notification` |
+| `gallery.notifications.confirmMinorNotification()` | `POST app.dcinside.com/alarm/minor-notificationconfirm` |
 
-## `dc.user`
+## `dc.user` / `dc.gallery(id)`
 
 | 메서드 | 엔드포인트 |
 | --- | --- |
 | `user.myGalleries()` | `POST app.dcinside.com/api/mygall.php` |
-| `user.addFavorite()` | `POST app.dcinside.com/api/mygall_modify.php` |
+| `gallery.addFavorite()` | `POST app.dcinside.com/api/mygall_modify.php` |
 | `user.sortFavorites()` | `POST app.dcinside.com/api/mygall_modify.php` |
 | `user.clearFavorites()` | `POST app.dcinside.com/api/mygall_modify.php` |
 | `user.managedGalleries()` | `POST app.dcinside.com/api/mymanageGallChk` |
 | `user.joinedMiniGalleries()` | `POST app.dcinside.com/api/myminijoinGallChk` |
-| `user.joinMini()` | `POST app.dcinside.com/api/memberjoin` |
-| `user.confirmMiniJoin()` | `POST app.dcinside.com/api/memberjoin_ok` |
-| `user.cancelMiniJoin()` | `POST app.dcinside.com/api/memberjoincancel` |
-| `user.quitMini()` | `POST app.dcinside.com/api/memberout_ok` |
+| `gallery.joinMini()` | `POST app.dcinside.com/api/memberjoin` |
+| `gallery.confirmMiniJoin()` | `POST app.dcinside.com/api/memberjoin_ok` |
+| `gallery.cancelMiniJoin()` | `POST app.dcinside.com/api/memberjoincancel` |
+| `gallery.quitMini()` | `POST app.dcinside.com/api/memberout_ok` |
 | `user.hitcon()` | `POST m.dcinside.com/aside/usehitcon` |
 | `user.scrapFolders()` | `POST app.dcinside.com/api/scrap-folder` |
 | `user.editScrapFolder()` | `POST app.dcinside.com/api/edit-scrap-folder` |
@@ -139,24 +139,24 @@
 | `user.addScraps()` | `POST app.dcinside.com/api/share-scrap-multi` |
 | `user.deleteScrap()` | `POST app.dcinside.com/api/del-scrap` |
 
-## `dc.management`
+## `dc.gallery(id).management`
 
 | 메서드 | 엔드포인트 |
 | --- | --- |
-| `management.setNotice()` | `POST app.dcinside.com/api/_manager_request.php` |
-| `management.setRecommend()` | `POST app.dcinside.com/api/_manager_request.php` |
-| `management.bump()` | `POST app.dcinside.com/api/_manager_request.php` |
-| `management.changeHeadText()` | `POST app.dcinside.com/api/_manager_request.php` |
-| `management.reorderNotices()` | `POST app.dcinside.com/api/_manager_request.php` |
-| `management.fixToday()` | `POST app.dcinside.com/api/fixtoday` |
-| `management.blockImage()` | `POST app.dcinside.com/management/{minor,mini,person}/blockImg/{id}` |
-| `management.clearImageBlock()` | `POST app.dcinside.com/management/{minor,mini,person}/blockImgClear/{id}` |
-| `management.history()` | `POST app.dcinside.com/api/managehistory` |
-| `management.managerInfo()` | `POST app.dcinside.com/api/manager_info` |
-| `management.entrust()` | `POST app.dcinside.com/api/manager_entrust` |
-| `management.respondAppointment()` | `POST app.dcinside.com/minor/minor-appointagreemanager` |
-| `management.settingsUrl()` | `URL m.dcinside.com/management/{minor,mini,person}/main/{id}` (메인: `gall.dcinside.com/management/mobile`) |
-| `management.blockUserUrl()` | `URL m.dcinside.com/api/minor_avoid` |
+| `gallery.management.setNotice()` | `POST app.dcinside.com/api/_manager_request.php` |
+| `gallery.management.setRecommend()` | `POST app.dcinside.com/api/_manager_request.php` |
+| `gallery.management.bump()` | `POST app.dcinside.com/api/_manager_request.php` |
+| `gallery.management.changeHeadText()` | `POST app.dcinside.com/api/_manager_request.php` |
+| `gallery.management.reorderNotices()` | `POST app.dcinside.com/api/_manager_request.php` |
+| `gallery.management.fixToday()` | `POST app.dcinside.com/api/fixtoday` |
+| `gallery.management.blockImage()` | `POST app.dcinside.com/management/{minor,mini,person}/blockImg/{id}` |
+| `gallery.management.clearImageBlock()` | `POST app.dcinside.com/management/{minor,mini,person}/blockImgClear/{id}` |
+| `gallery.management.history()` | `POST app.dcinside.com/api/managehistory` |
+| `gallery.management.managerInfo()` | `POST app.dcinside.com/api/manager_info` |
+| `gallery.management.entrust()` | `POST app.dcinside.com/api/manager_entrust` |
+| `gallery.management.respondAppointment()` | `POST app.dcinside.com/minor/minor-appointagreemanager` |
+| `gallery.management.settingsUrl()` | `URL m.dcinside.com/management/{minor,mini,person}/main/{id}` (메인: `gall.dcinside.com/management/mobile`) |
+| `gallery.management.blockUserUrl()` | `URL m.dcinside.com/api/minor_avoid` |
 
 ## `dc.dccons`
 
@@ -183,15 +183,15 @@
 | `dccons.tab()` | `POST app.dcinside.com/api/dccon/tab` |
 | `dccons.tabItems()` | `POST app.dcinside.com/api/dccon/tab-item` |
 
-## `dc.uploads`
+## `dc.uploads` / `dc.gallery(id).uploads`
 
 | 메서드 | 엔드포인트 |
 | --- | --- |
 | `uploads.images()` | `POST upload.dcinside.com/upload_img_auto.php` |
-| `uploads.movie()` | `POST m4up4.dcinside.com/movie_upload_v1.php` |
-| `uploads.movieInfo()` | `POST app.dcinside.com/movie/insert-mvinfo` |
-| `uploads.modifyMovieInfo()` | `POST app.dcinside.com/movie/modify-mvinfo` |
-| `uploads.voice()` | `POST upload.dcinside.com/_app_vr_board.php` |
+| `gallery.uploads.movie()` | `POST m4up4.dcinside.com/movie_upload_v1.php` |
+| `gallery.uploads.movieInfo()` | `POST app.dcinside.com/movie/insert-mvinfo` |
+| `gallery.uploads.modifyMovieInfo()` | `POST app.dcinside.com/movie/modify-mvinfo` |
+| `gallery.uploads.voice()` | `POST upload.dcinside.com/_app_vr_board.php` |
 | `uploads.voiceDownload()` | `POST m.dcinside.com/voice/download` |
 
 ## `dc.autoImages`

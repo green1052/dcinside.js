@@ -5,8 +5,6 @@ import type {
     HitconSettingResult,
     JoinedMiniGalleries,
     ManagedGallery,
-    MiniGalleryJoinConfirmResult,
-    MiniGalleryJoinResponse,
     MyGalleryResponse,
     ResponseMap,
     ScrapFolderList,
@@ -33,15 +31,6 @@ export class UserApi extends Api {
         return this.userPost("MyGalleryResponse", "api/mygall.php", {});
     }
 
-    /** 즐겨찾기에 갤러리를 추가합니다. (`mygall_modify.php`, `favori_gall`) */
-    async addFavorite(gallery: string, name: string): Promise<ApiResult> {
-        return this.userPost("ApiResult", "api/mygall_modify.php", {
-            gall_nm: name,
-            gall_id: gallery,
-            mode: "favori_gall"
-        });
-    }
-
     /** 즐겨찾기 순서를 바꿉니다. 갤러리 ID를 원하는 순서대로 넘기세요. */
     async sortFavorites(galleries: string[]): Promise<ApiResult> {
         return this.userPost("ApiResult", "api/mygall_modify.php", {
@@ -63,26 +52,6 @@ export class UserApi extends Api {
     /** 가입/대기/탈퇴한 미니 갤러리입니다. (`myminijoinGallChk`) */
     async joinedMiniGalleries(): Promise<JoinedMiniGalleries> {
         return this.userPost("JoinedMiniGalleries", "api/myminijoinGallChk", {});
-    }
-
-    /** 미니 갤러리 가입을 시작합니다. 응답에 가입 질문이 있으면 `confirmMiniJoin()`으로 답하세요. (`memberjoin`) */
-    async joinMini(gallery: string): Promise<MiniGalleryJoinResponse> {
-        return this.userPost("MiniGalleryJoinResponse", "api/memberjoin", {id: gallery});
-    }
-
-    /** 미니 갤러리 가입을 신청합니다. `answer`는 가입 질문 답입니다. (`memberjoin_ok`) */
-    async confirmMiniJoin(gallery: string, answer?: string): Promise<MiniGalleryJoinConfirmResult> {
-        return this.userPost("MiniGalleryJoinConfirmResult", "api/memberjoin_ok", {id: gallery, question_memo: answer});
-    }
-
-    /** 미니 갤러리 가입 신청을 취소합니다. (`memberjoincancel`) */
-    async cancelMiniJoin(gallery: string): Promise<ApiResult> {
-        return this.userPost("ApiResult", "api/memberjoincancel", {id: gallery});
-    }
-
-    /** 미니 갤러리에서 탈퇴합니다. (`memberout_ok`) */
-    async quitMini(gallery: string): Promise<ApiResult> {
-        return this.userPost("ApiResult", "api/memberout_ok", {id: gallery});
     }
 
     /** 힛콘(베스트콘) 사용 여부를 조회/변경합니다. 인자를 생략하면 조회만 합니다. (`m.dcinside.com/aside/usehitcon`) */

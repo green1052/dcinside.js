@@ -15,14 +15,14 @@ import {DCInside} from "@green-1052/dcinside.js";
 
 const dc = new DCInside();
 
-const list = await dc.articles.list({gallery: "programming"});
+const list = await dc.gallery("programming").list();
 const first = list.gall_list![0]!;
 
-const article = await dc.articles.read("programming", first.no!);
+const article = await dc.gallery("programming").article(first.no!).read();
 console.log(article.view_info?.subject);
 console.log(article.view_main?.memo); // 본문 HTML
 
-const comments = await dc.comments.list("programming", first.no!);
+const comments = await dc.gallery("programming").article(first.no!).comments.list();
 for (const comment of comments.comment_list ?? []) console.log(comment.name, comment.comment_memo);
 ```
 
@@ -45,11 +45,11 @@ const dc2 = new DCInside({credentials: saved});
 ```ts
 // 유동(익명)
 dc.useAnonymous("ㅇㅇ", "1234");
-await dc.comments.write("programming", 1, "댓글");
+await dc.gallery("programming").article(1).comments.write("댓글");
 
 // 로그인
 await dc.login("아이디", "비밀번호");
-await dc.articles.upvote("programming", 1);
+await dc.gallery("programming").article(1).upvote();
 ```
 
 로그인 세션이 만료되면 저장된 아이디/비밀번호로 다시 로그인하고, 실패한 요청을 한 번 더 보냅니다.
@@ -59,8 +59,7 @@ await dc.articles.upvote("programming", 1);
 ```ts
 dc.useAnonymous("ㅇㅇ", "1234");
 
-await dc.articles.write({
-    gallery: "programming",
+await dc.gallery("programming").write({
     subject: "제목",
     content: [
         "일반 텍스트 블록\n줄바꿈은 그대로 들어갑니다.",
@@ -87,12 +86,12 @@ await dc.articles.write({
 import {CaptchaRequiredError, captchaUrl, newCaptchaKey} from "@green-1052/dcinside.js";
 
 try {
-    await dc.articles.upvote("programming", 1);
+    await dc.gallery("programming").article(1).upvote();
 } catch (error) {
     if (!(error instanceof CaptchaRequiredError)) throw error;
     const key = newCaptchaKey();
     console.log(captchaUrl("recommend", key, "programming"));
-    await dc.articles.upvote("programming", 1, {key, code: "사용자가 읽은 글자"});
+    await dc.gallery("programming").article(1).upvote({key, code: "사용자가 읽은 글자"});
 }
 ```
 

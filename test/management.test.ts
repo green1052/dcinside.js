@@ -5,9 +5,9 @@ import {json, loggedIn, makeClient} from "./helpers";
 describe("ManagementApi", () => {
     test("web page urls carry the session like the app", async () => {
         const {dc} = makeClient(() => json({}), loggedIn);
-        const person = new URL(await dc.management.settingsUrl("pr$x"));
-        const main = new URL(await dc.management.settingsUrl("programming", {main: true}));
-        const block = new URL(await dc.management.blockUserUrl("g", 3, 9));
+        const person = new URL(await dc.gallery("pr$x").management.settingsUrl());
+        const main = new URL(await dc.gallery("programming").management.settingsUrl({main: true}));
+        const block = new URL(await dc.gallery("g").management.blockUserUrl(3, 9));
 
         expect(`${person.origin}${person.pathname}`).toBe("https://m.dcinside.com/management/person/main/x");
         expect(`${main.origin}${main.pathname}`).toBe("https://gall.dcinside.com/management/mobile");
@@ -19,7 +19,7 @@ describe("ManagementApi", () => {
 
     test("management needs a login session", async () => {
         const {dc, requests} = makeClient(() => json({}));
-        await expect(dc.management.blockImage("programming", 1, {rel1: "r1", rel2: "r2", imgSrc: "a.png", subject: "s"})).rejects.toBeInstanceOf(SessionRequiredError);
+        await expect(dc.gallery("programming").management.blockImage(1, {rel1: "r1", rel2: "r2", imgSrc: "a.png", subject: "s"})).rejects.toBeInstanceOf(SessionRequiredError);
         expect(requests).toHaveLength(0);
     });
 });

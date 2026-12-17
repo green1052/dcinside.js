@@ -1,12 +1,11 @@
 import {AppApi} from "./api/app";
 import {ArticleApi} from "./api/articles";
 import {AutoImageApi} from "./api/auto-images";
-import {CommentApi} from "./api/comments";
 import type {ApiContext} from "./api/context";
 import {DCConApi} from "./api/dccons";
 import {GalleryApi} from "./api/galleries";
+import {Gallery} from "./api/gallery";
 import {GallogApi} from "./api/gallog";
-import {ManagementApi} from "./api/management";
 import {NotificationApi} from "./api/notifications";
 import {SearchApi} from "./api/search";
 import {UploadApi} from "./api/uploads";
@@ -32,19 +31,18 @@ export class DCInside {
     readonly http: Http;
     readonly auth: Auth;
     readonly articles: ArticleApi;
-    readonly comments: CommentApi;
     readonly galleries: GalleryApi;
     readonly gallog: GallogApi;
     readonly search: SearchApi;
     readonly notifications: NotificationApi;
     readonly user: UserApi;
-    readonly management: ManagementApi;
     readonly dccons: DCConApi;
     readonly uploads: UploadApi;
     readonly autoImages: AutoImageApi;
     readonly app: AppApi;
 
     session: Session | null;
+    private readonly ctx: ApiContext;
     private pendingRelogin: Promise<boolean> | null = null;
 
     constructor(options: DCInsideOptions = {}) {
@@ -60,19 +58,25 @@ export class DCInside {
             relogin: () => (this.pendingRelogin ??= this.relogin().finally(() => (this.pendingRelogin = null)))
         };
 
-        const ctx: ApiContext = {http: this.http, auth: this.auth, session: () => this.session};
-        this.articles = new ArticleApi(ctx);
-        this.comments = new CommentApi(ctx);
-        this.galleries = new GalleryApi(ctx);
-        this.gallog = new GallogApi(ctx);
-        this.search = new SearchApi(ctx);
-        this.notifications = new NotificationApi(ctx);
-        this.user = new UserApi(ctx);
-        this.management = new ManagementApi(ctx);
-        this.dccons = new DCConApi(ctx);
-        this.uploads = new UploadApi(ctx);
-        this.autoImages = new AutoImageApi(ctx);
-        this.app = new AppApi(ctx);
+        this.ctx = {http: this.http, auth: this.auth, session: () => this.session};
+        this.articles = new ArticleApi(this.ctx);
+        this.galleries = new GalleryApi(this.ctx);
+        this.gallog = new GallogApi(this.ctx);
+        this.search = new SearchApi(this.ctx);
+        this.notifications = new NotificationApi(this.ctx);
+        this.user = new UserApi(this.ctx);
+        this.dccons = new DCConApi(this.ctx);
+        this.uploads = new UploadApi(this.ctx);
+        this.autoImages = new AutoImageApi(this.ctx);
+        this.app = new AppApi(this.ctx);
+    }
+
+    /**
+     * 갤러리 핸들입니다. 갤러리가 필요한 글/댓글/관리/알림/업로드 메서드는 여기서 부릅니다.
+     * 만드는 데 네트워크 요청은 없습니다.
+     */
+    gallery(id: string): Gallery {
+        return new Gallery(this.ctx, id);
     }
 
     /** 로그인하고 세션으로 씁니다. */

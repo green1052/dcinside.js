@@ -1,17 +1,12 @@
 import {HOST} from "../constants";
 import type {
-    ApiResult,
     GalleryCategory,
-    GalleryIntro,
     GalleryNameEntry,
     GalleryRankInfo,
     LiveBestArticle,
     MainContent,
     MajorGalleryRanking,
     MinorGalleryRanking,
-    PersonGalleryProfile,
-    PumGalleryInfo,
-    PumHistory,
     RecommendArticle,
     UserGallogCount
 } from "../types/responses";
@@ -35,22 +30,10 @@ const HOT_URL: Record<GalleryKind, string> = {
 };
 
 /**
- * 갤러리 정보, 랭킹, 앱 메인 화면 데이터입니다. 모두 세션 없이 쓸 수 있습니다.
+ * 갤러리 랭킹과 앱 메인 화면 데이터입니다. 모두 세션 없이 쓸 수 있습니다.
+ * 특정 갤러리의 정보/프로필/펌 정보는 `client.gallery(id)`에 있습니다.
  */
 export class GalleryApi extends Api {
-    /** 갤러리 소개/매니저/미니갤 정보입니다. 메인 갤러리는 `main: true`를 넘기세요. (`minor_info`, `gall_info`) */
-    async info(gallery: string, options: { main?: boolean } = {}): Promise<GalleryIntro> {
-        return this.post("GalleryIntro", `${HOST.app}/api/${options.main ? "gall_info" : "minor_info"}`, {
-            id: gallery,
-            user_id: this.userId
-        });
-    }
-
-    /** 인물 갤러리 프로필입니다. (`person_profile`) */
-    async personProfile(gallery: string): Promise<PersonGalleryProfile> {
-        return this.get("PersonGalleryProfile", `${HOST.app}/api/person_profile`, {id: gallery});
-    }
-
     /** 갤로그 글/댓글 수입니다. (`usergallogcnt`) */
     async gallogCount(userId: string): Promise<UserGallogCount> {
         return this.get("UserGallogCount", `${HOST.app}/api/usergallogcnt`, {g_id: userId});
@@ -97,20 +80,5 @@ export class GalleryApi extends Api {
     /** 전체 갤러리 이름 목록입니다. 크기가 큽니다. (`gall_name.php`) */
     async names(): Promise<GalleryNameEntry[]> {
         return this.getList("GalleryNameEntry", `${HOST.json2}/json3/gall_name.php`);
-    }
-
-    /** 펌 갤러리 정보입니다. (`pum/gall_info`) */
-    async pumInfo(gallery: string): Promise<PumGalleryInfo> {
-        return this.get("PumGalleryInfo", `${HOST.app}/api/pum/gall_info`, {confirm_id: this.userId, id: gallery});
-    }
-
-    /** 글의 펌 이력입니다. (`pum/history`) */
-    async pumHistory(gallery: string, no: number): Promise<PumHistory> {
-        return this.get("PumHistory", `${HOST.app}/api/pum/history`, {id: gallery, no});
-    }
-
-    /** 이미지/동영상 업로드 제한 여부입니다. 제한이면 `ApiError`가 납니다. (`chk_upload_restriction`) */
-    async uploadRestriction(gallery: string, kind: "img" | "movie"): Promise<ApiResult> {
-        return this.get("ApiResult", `${HOST.app}/api/chk_upload_restriction`, {id: gallery, mode: kind});
     }
 }

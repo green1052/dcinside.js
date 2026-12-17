@@ -20,24 +20,25 @@ await dc.notifications.deleteAllMessages();
 ```ts
 const settings = await dc.notifications.settings();
 await dc.notifications.updateSettings({use_yn: 1, keyword: 0, recomm: 1});
-await dc.notifications.setReceive("programming", 123, false); // 특정 글 알림 끄기
-await dc.notifications.articleConfig("programming", 123);
+await dc.gallery("programming").notifications.setReceive(123, false); // 특정 글 알림 끄기
+await dc.gallery("programming").notifications.articleConfig(123);
 ```
 
 ## 구독
 
+갤러리가 필요한 구독은 `dc.gallery(id).notifications`에 있습니다. `recommends()`/`notices()`와 갤러리 없이 쓰는 `dc.notifications.articles()`는 `dc.notifications`에 있습니다.
+
 | 대상 | 목록 | 등록 | 해제 |
 | --- | --- | --- | --- |
-| 글 | `articles({gallery, type})` | `subscribeArticle({...})` | `unsubscribeArticle(gallery, no)` |
-| 이용자 | `users(gallery?)` | `subscribeUser({...})` | `unsubscribeUser(gallery, userId)` |
-| 키워드 | `keywords(gallery?)` | `subscribeKeyword(gallery, keyword)` | `unsubscribeKeyword(...)`, `unsubscribeAllKeywords(gallery)` |
-| 개념글 | `recommends()` | `subscribeRecommend(gallery)` | `unsubscribeRecommend(gallery)` |
-| 공지 | `notices()` | `subscribeNotice(gallery)` | `unsubscribeNotice(gallery)` |
-| 댓글 | | `subscribeComment(gallery, no, commentNo)` | 없음 |
+| 글 | `articles({type})` | `subscribeArticle({no, galleryName, nickname, subject})` | `unsubscribeArticle(no)` |
+| 이용자 | `users()` | `subscribeUser({userId, nickname?})` | `unsubscribeUser(userId)` |
+| 키워드 | `keywords()` | `subscribeKeyword(keyword, galleryName?)` | `unsubscribeKeyword(keyword)`, `unsubscribeAllKeywords()` |
+| 개념글 | `recommends()` | `subscribeRecommend(galleryName?)` | `unsubscribeRecommend(galleryName?)` |
+| 공지 | `notices()` | `subscribeNotice(galleryName?)` | `unsubscribeNotice(galleryName?)` |
+| 댓글 | | `subscribeComment(no, commentNo)` | 없음 |
 
 ```ts
-await dc.notifications.subscribeArticle({
-    gallery: "programming",
+await dc.gallery("programming").notifications.subscribeArticle({
     no: 123,
     galleryName: "프로그래밍",
     nickname: "작성자",
@@ -52,6 +53,6 @@ await dc.notifications.subscribeArticle({
 로그인이 필요합니다.
 
 ```ts
-await dc.notifications.minorNotification("mi$abc");
-await dc.notifications.confirmMinorNotification("mi$abc", no);
+await dc.gallery("mi$abc").notifications.minorNotification();
+await dc.gallery("mi$abc").notifications.confirmMinorNotification(no);
 ```

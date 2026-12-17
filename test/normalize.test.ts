@@ -29,7 +29,7 @@ describe("normalize (app Gson rules)", () => {
             gall_info: [{gall_title: "프로그래밍", is_minor: "false", file_cnt: "5"}],
             gall_list: [{no: "123", hit: "45", subject: 999, member_icon: null}]
         }]));
-        const list = await dc.articles.list({gallery: "programming"});
+        const list = await dc.gallery("programming").list();
 
         expect(list.result).toBe("true");
         expect(list.gall_info?.[0]).toEqual({gall_title: "프로그래밍", is_minor: false, file_cnt: 5});

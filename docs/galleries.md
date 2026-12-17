@@ -3,12 +3,12 @@
 ## 갤러리 `dc.galleries`
 
 ```ts
-await dc.galleries.info("mi$bjwg64");                 // 마이너/미니/인물 소개, 매니저
-await dc.galleries.info("programming", {main: true}); // 메인 갤러리
-await dc.galleries.personProfile("pr$dororong");
+await dc.gallery("mi$bjwg64").info();                 // 마이너/미니/인물 소개, 매니저
+await dc.gallery("programming").info({main: true}); // 메인 갤러리
+await dc.gallery("pr$dororong").personProfile();
 await dc.galleries.gallogCount("user_id");            // 갤로그 글/댓글 수
 await dc.galleries.rank(["programming", "mi$abc"]);   // 현재 순위
-await dc.galleries.uploadRestriction("programming", "img"); // 제한이면 ApiError
+await dc.gallery("programming").uploadRestriction("img"); // 제한이면 ApiError
 ```
 
 ### 랭킹·흥한 갤
@@ -31,8 +31,8 @@ await dc.galleries.names();           // 전체 갤러리 이름 (큼)
 ### 펌
 
 ```ts
-await dc.galleries.pumInfo("programming");
-await dc.galleries.pumHistory("programming", 123);
+await dc.gallery("programming").pumInfo();
+await dc.gallery("programming").article(123).pumHistory();
 ```
 
 ## 검색 `dc.search`

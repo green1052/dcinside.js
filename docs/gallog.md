@@ -40,7 +40,7 @@ comments.items[0]?.originalTitle; // 원글 제목
 ```ts
 const item = posts.items[0]!;
 const gallery = await dc.gallog.resolveGallery(item); // "programming", "mi$abc" …
-const article = await dc.articles.read(gallery, item.no);
+const article = await dc.gallery(gallery).article(item.no).read();
 ```
 
 ## 스크랩·방명록

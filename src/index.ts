@@ -42,6 +42,7 @@ export {
 } from "./api/comments";
 export {DCConApi, type DCConRef} from "./api/dccons";
 export {GalleryApi, type GalleryKind} from "./api/galleries";
+export {Article, Gallery} from "./api/gallery";
 export {
     GallogApi, type GallogCategory, type GallogHome, type GallogItem, type GallogList, type GuestbookEntry
 } from "./api/gallog";
@@ -53,9 +54,9 @@ export {
     type ImageBlockTarget,
     type ManageHistoryCategory
 } from "./api/management";
-export {NotificationApi, type AlarmSettingUpdate, type AlarmType} from "./api/notifications";
+export {GalleryNotificationApi, NotificationApi, type AlarmSettingUpdate, type AlarmType} from "./api/notifications";
 export {SearchApi, type SearchOptions, type SearchType} from "./api/search";
-export {UploadApi, type MovieInfo} from "./api/uploads";
+export {GalleryUploadApi, UploadApi, type MovieInfo} from "./api/uploads";
 export {UserApi, type ScrapTarget} from "./api/user";
 
 export type * from "./types/responses";

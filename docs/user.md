@@ -6,7 +6,7 @@
 
 ```ts
 await dc.user.myGalleries();                       // 내 갤러리 + 즐겨찾기
-await dc.user.addFavorite("programming", "프로그래밍");
+await dc.gallery("programming").addFavorite("프로그래밍");
 await dc.user.sortFavorites(["programming", "mi$abc"]);
 await dc.user.clearFavorites();
 await dc.user.managedGalleries();                  // 관리 중인 갤러리
@@ -16,10 +16,10 @@ await dc.user.joinedMiniGalleries();               // 가입/대기/탈퇴 미�
 ## 미니 갤러리 가입
 
 ```ts
-const join = await dc.user.joinMini("mi$abc");     // 가입 질문 확인
-await dc.user.confirmMiniJoin("mi$abc", "질문 답"); // 신청 (question_memo)
-await dc.user.cancelMiniJoin("mi$abc");
-await dc.user.quitMini("mi$abc");
+const join = await dc.gallery("mi$abc").joinMini();     // 가입 질문 확인
+await dc.gallery("mi$abc").confirmMiniJoin("질문 답"); // 신청 (question_memo)
+await dc.gallery("mi$abc").cancelMiniJoin();
+await dc.gallery("mi$abc").quitMini();
 ```
 
 ## 스크랩

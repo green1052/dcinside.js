@@ -6,13 +6,13 @@
 await dc.uploads.images([Bun.file("a.png"), Bun.file("b.png")]); // upload_img_auto.php
 
 // 동영상: 업로드 → 정보 등록 → write({movies})
-await dc.galleries.uploadRestriction("programming", "movie");
-const video = await dc.uploads.movie("programming", Bun.file("clip.mp4"));
-await dc.uploads.movieInfo({gallery: "programming", thumbnail, width: 1280, height: 720, description: "설명"});
-await dc.uploads.modifyMovieInfo({gallery: "programming", token, movieNo, description: "수정"});
+await dc.gallery("programming").uploadRestriction("movie");
+const video = await dc.gallery("programming").uploads.movie(Bun.file("clip.mp4"));
+await dc.gallery("programming").uploads.movieInfo({thumbnail, width: 1280, height: 720, description: "설명"});
+await dc.gallery("programming").uploads.modifyMovieInfo({token, movieNo, description: "수정"});
 
 // 보이스
-await dc.uploads.voice("programming", new File([bytes], "voice.m4a"), {name: "ㅇㅇ", downloadable: true});
+await dc.gallery("programming").uploads.voice(new File([bytes], "voice.m4a"), {name: "ㅇㅇ", downloadable: true});
 await dc.uploads.voiceDownload(vr);
 ```
 

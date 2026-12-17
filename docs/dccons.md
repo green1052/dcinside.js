@@ -24,9 +24,8 @@ await dc.dccons.tabItems(packageIdx);      // 탭의 디시콘
 const item = recent[0]!;
 const inserted = await dc.dccons.insert(item);
 
-await dc.comments.write("programming", 123, {dccons: [{tag: inserted.img_tag!, detailIdx: item.detail_idx!}]});
-await dc.articles.write({
-    gallery: "programming",
+await dc.gallery("programming").article(123).comments.write({dccons: [{tag: inserted.img_tag!, detailIdx: item.detail_idx!}]});
+await dc.gallery("programming").write({
     subject: "디시콘",
     content: [{type: "dccon", tag: inserted.img_tag!, detailIdx: item.detail_idx!, packageIdx: item.package_idx}]
 });
