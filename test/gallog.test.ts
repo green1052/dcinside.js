@@ -15,7 +15,7 @@ const POSTS = `
 <li><a href="x?menu=P"> <span class="tab-txt">인물갤</span><span class="ct">0</span> </a></li>
 </ul>
 <ul class="gall-detail-lst ">
-<li class="" gall_code="733" gall_no="100" gall_type="G"><!--갤로그개선-->
+<li class="" gall_code="733" gall_no="100" gall_type="G" gall_cno=""><!--갤로그개선-->
 <div class="gall-detail-lnktb "><a href="javascript:;" class="lt">
 <span class="fxoline"><span class="fxo-txt">
 제목 &amp; 하나
@@ -30,7 +30,7 @@ const POSTS = `
 
 const COMMENTS = `
 <ul class="gall-detail-lst pd">
-<li class="add-comment" gall_code="9" gall_no="7" gall_type="I"><!--갤로그개선-->
+<li class="add-comment" gall_code="9" gall_no="7" gall_type="I" gall_cno="8"><!--갤로그개선-->
 <div class="gall-detail-lnktb "><a href="javascript:;" class="lt">
 <span class="fxoline"><span class="fxo-txt"><span class="txt">댓글<br>두 줄</span></span></span>
 <ul class="ginfo"><li>미니갤

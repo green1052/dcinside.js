@@ -139,7 +139,8 @@ export class GallogApi extends Api {
             const index = match[1] ? Number(match[1]) - 1 : 4;
             counts[keys[index]!] = toNumber(match[2]);
         }
-        const items = [...html.matchAll(/<li class="[^"]*" gall_code="(\d+)" gall_no="(\d+)" gall_type="(\w+)">([\s\S]*?)<!-- \/\/\.gallog-lnktb -->/g)]
+        // 여는 태그는 `gall_type` 뒤에 `gall_cno` 같은 속성이 더 옵니다.
+        const items = [...html.matchAll(/<li class="[^"]*" gall_code="(\d+)" gall_no="(\d+)" gall_type="(\w+)"[^>]*>([\s\S]*?)<!-- \/\/\.gallog-lnktb -->/g)]
             .map(([, gallCode, no, gallType, body]) => parseItem(gallCode!, no!, gallType!, body!));
         const next = new RegExp(`menu=${menu}&amp;page=(\\d+)" class="next"`).exec(html)?.[1]
             ?? (html.includes(`menu=${menu}&amp;page=${page + 1}"`) ? String(page + 1) : null);
